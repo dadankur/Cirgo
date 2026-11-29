@@ -978,6 +978,7 @@ button.rh-go{border:0;width:100%;cursor:pointer;text-align:left}
   var SUPABASE_URL='https://lsswxpywagnloqscwoda.supabase.co';
   var SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxzc3d4cHl3YWdubG9xc2N3b2RhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyNzY2OTUsImV4cCI6MjEwODg1MjY5NX0.e6tJ_5jJVWhF_5RjIEyyARIylX-MYt0zr1B7f6-83Kk'; // kunci anon (publik, aman di web)
   var WA_NUMBER='';            // isi nomor Cirgo, contoh 62812xxxxxxx; kosong = WhatsApp membuka pilihan kontak
+  var CHANNEL=(function(){ try{ var c=window.Capacitor; if(c&&c.isNativePlatform&&c.isNativePlatform()) return 'app'; if(/CirgoApp/.test(navigator.userAgent||'')) return 'app'; if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone) return 'pwa' }catch(e){} return 'web' })(); /* MM-1: asal pesanan */
   var WA_DOMAIN='wa.cirgo.app'; // harus sama dengan DOMAIN di fungsi register
   var TERMS_VERSION='draft-2';
   var REFUND_MIN=60;
@@ -1915,6 +1916,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
   function insertBooking(row){
     var run=function(rw,c){ return sb.from('bookings').insert(rw).select(c).single() };
     return run(row,COLS).then(function(r){
+      if(r.error&&row.channel!=null&&/channel/i.test(r.error.message||'')){ var r6=Object.assign({},row); delete r6.channel; return insertBooking(r6) }
       if(r.error&&row.dropoff_lat!=null&&/dropoff_(lat|lng|geo)/i.test(r.error.message||'')){ var r5=Object.assign({},row); delete r5.dropoff_lat; delete r5.dropoff_lng; return insertBooking(r5) }
       if(r.error&&row.service_mode!=null&&/service_mode/i.test(r.error.message||'')){ var r4=Object.assign({},row); delete r4.service_mode; return insertBooking(r4) }
       if(r.error&&row.dropoff_point_id!=null&&/dropoff_point_id/i.test(r.error.message||'')){ var r3=Object.assign({},row); delete r3.dropoff_point_id; return insertBooking(r3) }
@@ -2166,6 +2168,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
       pickup_text:(cur.a===OTHER?joinOther('from-t',ptxt):ptxt),dropoff_text:(cur.b===OTHER?joinOther('to-t',dtxt):dtxt).trim()||null,
       pickup_at:p?p.toISOString():null,terms_version:TERMS_VERSION,terms_accepted_at:new Date().toISOString()};
     if(payPref==='noncash') row.pay_pref='noncash';
+    row.channel=CHANNEL;
     if(svcMode!=='free') row.service_mode=svcMode;
     if(dstSel&&cur.b!==OTHER&&dstSel.area_id===+cur.b) row.dropoff_point_id=dstSel.id;
     if(!dstSel&&cur.b===OTHER&&dstGeo){ row.dropoff_lat=dstGeo.lat; row.dropoff_lng=dstGeo.lng }
