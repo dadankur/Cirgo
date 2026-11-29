@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <script>/*DIAG*/window.onerror=function(m,s,l,c){try{var d=document.getElementById('cg-err');if(!d){d=document.createElement('pre');d.id='cg-err';d.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:45vh;overflow:auto;margin:0;padding:8px;background:#7a0000;color:#fff;font:11px monospace;white-space:pre-wrap;z-index:99999';(document.body||document.documentElement).appendChild(d)}d.textContent+=String(m)+' ('+l+':'+c+')\n'}catch(e){}};</script>
 <title>Cirgo Pemesanan</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -44,7 +45,7 @@
 :root[data-ui="baru"][data-theme] .route-hero,:root[data-ui="baru"][data-theme] .route-hero.live{background:var(--surface);color:var(--ink);border:0;border-radius:24px;box-shadow:0 1px 2px rgba(15,27,51,.06),0 8px 24px rgba(15,27,51,.06);padding:20px;gap:14px;margin-bottom:12px}
 :root[data-ui="baru"][data-theme] .route-hero .watermark{color:#C79A33;opacity:.2}
 :root[data-ui="baru"][data-theme] .rh-title{font:700 22px/28px var(--f-display);letter-spacing:-.3px;color:var(--ink)}
-:root[data-ui="baru"][data-theme] .rh-route{background:var(--bg);border-radius:16px;padding:6px 14px;row-gap:0}
+:root[data-ui="baru"][data-theme] .rh-route{background:var(--ui-soft);border-radius:16px;padding:6px 14px;row-gap:0}
 :root[data-ui="baru"][data-theme] .rh-route .s1,:root[data-ui="baru"][data-theme] .rh-route .s2{color:var(--ink);font-size:16px;line-height:24px;padding:6px 0;border-bottom:0}
 :root[data-ui="baru"][data-theme] .rh-route small{color:var(--muted);font-size:12px;margin-bottom:0}
 :root[data-ui="baru"][data-theme] .rh-route .dot{background:var(--ink);border:0}
@@ -64,10 +65,26 @@
 :root[data-ui="baru"][data-theme] #go,:root[data-ui="baru"][data-theme] #g-login,:root[data-ui="baru"][data-theme] #pk-gps{background:var(--ui-btn-bg);color:var(--ui-btn-fg);border-radius:16px;min-height:52px}
 :root[data-ui="baru"][data-theme] .svc-grid{gap:12px;margin:12px 0}
 :root[data-ui="baru"][data-theme] .svc-card{border:0;border-radius:20px;box-shadow:0 1px 2px rgba(15,27,51,.06);min-height:104px;padding:14px;gap:2px}
-:root[data-ui="baru"][data-theme] .svc-card svg{width:20px;height:20px;padding:8px;border-radius:50%;background:var(--bg);color:var(--ink)}
+:root[data-ui="baru"][data-theme] .svc-card svg{width:20px;height:20px;padding:8px;border-radius:50%;background:var(--ui-soft);color:var(--ink)}
 :root[data-ui="baru"][data-theme] .svc-card b{margin-top:6px;font-size:16px;font-weight:700}
 :root[data-ui="baru"][data-theme] .svc-card span{font-size:13px;line-height:18px}
 :root[data-ui="baru"][data-theme] .nav .plus .dot{background:var(--gold);color:#14284B}
+
+/* MM-2c: variabel lembut, layar zona, dan versi putih yang bersih */
+:root[data-ui="baru"]{--ui-soft:var(--bg);--ui-seg:#E4E9F3}
+:root[data-ui="baru"][data-theme="dark"]{--ui-seg:#1B2A47}
+:root[data-ui="baru"][data-theme="light"]{--bg:#FFFFFF;--surface:#FFFFFF;--line:#E6EAF2;--ui-soft:#F3F5FA;--ui-seg:#EEF1F7}
+:root[data-ui="baru"][data-theme][data-theme="light"] .route-hero,:root[data-ui="baru"][data-theme][data-theme="light"] .route-hero.live{border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,27,51,.04),0 6px 18px rgba(15,27,51,.05)}
+:root[data-ui="baru"][data-theme][data-theme="light"] .svc-card{border:1px solid var(--line);box-shadow:none}
+:root[data-ui="baru"][data-theme] .zn-h{border-bottom:0;padding-bottom:6px}
+:root[data-ui="baru"][data-theme] .zn-h button{border:0;background:var(--surface);box-shadow:0 1px 3px rgba(15,27,51,.15)}
+:root[data-ui="baru"][data-theme] .zn-h h2{font:700 26px/32px var(--f-display);letter-spacing:-.4px}:root[data-ui="baru"][data-theme] .zn-h p{font-size:14px}
+:root[data-ui="baru"][data-theme] .zn-dir{gap:0;padding:3px;border-radius:14px;background:var(--ui-seg)}
+:root[data-ui="baru"][data-theme] .zn-dir button{min-height:40px;border:0;border-radius:11px;background:transparent;color:var(--muted);font-weight:500}
+:root[data-ui="baru"][data-theme] .zn-dir button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(15,27,51,.14)}
+:root[data-ui="baru"][data-theme] .zn-info{border:0;border-radius:16px;background:var(--ui-soft)}
+:root[data-ui="baru"][data-theme] .zn-chips span{border:0;background:var(--surface)}
+:root[data-ui="baru"][data-theme] .zn-soon{border:0;background:var(--ui-soft);border-radius:20px}
 html.vt-theme::view-transition-old(root),html.vt-theme::view-transition-new(root){animation:none;mix-blend-mode:normal}
 html.vt-theme::view-transition-old(root){z-index:1}html.vt-theme::view-transition-new(root){z-index:2}
 #v-auth.ovl{position:fixed;top:0;bottom:0;left:0;right:0;width:min(520px,100%);margin-inline:auto;box-sizing:border-box;padding:0 16px 110px;z-index:300;overflow-x:hidden;overflow-y:auto;background:var(--bg)}
