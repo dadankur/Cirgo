@@ -1,0 +1,210 @@
+name: Build APK Cirgo Penumpang
+
+on:
+  workflow_dispatch:
+    inputs:
+      buat_rilis:
+        description: "Buat rilis GitHub (tautan unduhan tetap)?"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pengaman - kunci tanda tangan tidak boleh ada di repo
+        run: |
+          if git ls-files | grep -i -E '\.(jks|keystore)$'; then
+            echo "GAGAL: ada berkas kunci di repo. Hapus dan pindahkan ke Secret."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Siapkan proyek (folder apk-build, tidak disimpan di repo)
+        run: |
+          shopt -s nullglob
+          mkdir -p apk-build/www apk-build/assets
+          for f in *.html *.png *.svg *.webmanifest *.json *.js *.css *.mp3 *.ico *.webp *.jpg; do
+            cp "$f" apk-build/www/
+          done
+          test -f apk-build/www/index.html || { echo "GAGAL: index.html tidak ada"; exit 1; }
+          ls apk-build/www
+          cd apk-build
+          cat > package.json <<'JSON'
+          {
+            "name": "cirgo-penumpang-android",
+            "private": true,
+            "version": "1.0.0",
+            "dependencies": {
+              "@capacitor/android": "^8.0.0",
+              "@capacitor/core": "^8.0.0",
+              "@supabase/supabase-js": "2.45.4"
+            },
+            "devDependencies": {
+              "@capacitor/assets": "^3.0.5",
+              "@capacitor/cli": "^8.0.0"
+            }
+          }
+          JSON
+          cat > capacitor.config.json <<'JSON'
+          {
+            "appId": "app.cirgo.penumpang",
+            "appName": "Cirgo",
+            "webDir": "www",
+            "backgroundColor": "#F3F5FA",
+            "appendUserAgent": "CirgoApp",
+            "server": { "androidScheme": "https" },
+            "android": { "allowMixedContent": false }
+          }
+          JSON
+
+      - name: Pasang dependensi dan bundel supabase-js
+        working-directory: apk-build
+        run: |
+          npm install
+          # supabase-js dibundel di dalam aplikasi (tanpa CDN), seperti aplikasi admin
+          cp node_modules/@supabase/supabase-js/dist/umd/supabase.js www/supabase.js
+          sed -i 's#https://cdn.jsdelivr.net/npm/@supabase/supabase-js@[0-9.]*/dist/umd/supabase.min.js#supabase.js#' www/index.html
+          grep -n "supabase" www/index.html | head -3 | cut -c1-160
+
+      - name: Siapkan ikon dan layar pembuka
+        working-directory: apk-build
+        run: |
+          pip install pillow --quiet
+          for f in icon-only.png icon-foreground.png icon-background.png; do
+            if [ -f "../$f" ]; then cp "../$f" assets/; fi
+          done
+          python3 - <<'PY'
+          import os, zlib, struct
+          from PIL import Image
+          src = '../icon-512.png'
+          if os.path.exists(src):
+              im = Image.open(src).convert('RGBA')
+              if not os.path.exists('assets/icon-only.png'):
+                  im.resize((1024, 1024), Image.LANCZOS).save('assets/icon-only.png')
+              if not os.path.exists('assets/icon-foreground.png'):
+                  c = Image.new('RGBA', (1024, 1024), (0, 0, 0, 0))
+                  fg = im.resize((680, 680), Image.LANCZOS)
+                  c.paste(fg, (172, 172), fg)
+                  c.save('assets/icon-foreground.png')
+              if not os.path.exists('assets/icon-background.png'):
+                  Image.new('RGBA', (1024, 1024), (15, 27, 45, 255)).save('assets/icon-background.png')
+          W = H = 2732
+          def png(rgb):
+              raw = (b'\x00' + bytes(rgb) * W) * H
+              def ch(t, d):
+                  c = struct.pack('>I', len(d)) + t + d
+                  return c + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
+              return b'\x89PNG\r\n\x1a\n' + ch(b'IHDR', struct.pack('>IIBBBBB', W, H, 8, 2, 0, 0, 0)) + ch(b'IDAT', zlib.compress(raw, 9)) + ch(b'IEND', b'')
+          open('assets/splash.png', 'wb').write(png([0xF3, 0xF5, 0xFA]))
+          open('assets/splash-dark.png', 'wb').write(png([0x0F, 0x1B, 0x2D]))
+          PY
+          ls -l assets
+
+      - name: Buat proyek Android
+        working-directory: apk-build
+        run: npx cap add android
+
+      - name: Ikon aplikasi
+        working-directory: apk-build
+        continue-on-error: true
+        run: npx @capacitor/assets generate --android --assetPath assets
+
+      - name: Sesuaikan proyek (izin lokasi dan nomor versi)
+        working-directory: apk-build
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          python3 - <<'PY'
+          import os, re, pathlib
+          app = pathlib.Path('android/app')
+          gf = app / 'build.gradle'
+          g = gf.read_text(encoding='utf-8')
+          run = os.environ.get('RUN_NUMBER', '1')
+          g, n1 = re.subn(r'(versionCode\s*=?\s*)\d+', lambda m: m.group(1) + run, g, count=1)
+          g, n2 = re.subn(r'(versionName\s*=?\s*)"[^"]*"', lambda m: m.group(1) + '"1.' + run + '"', g, count=1)
+          if not (n1 and n2):
+              print('PERINGATAN: versionCode/versionName tidak ditemukan; nomor versi tidak naik')
+          gf.write_text(g, encoding='utf-8')
+          mf = app / 'src/main/AndroidManifest.xml'
+          m = mf.read_text(encoding='utf-8')
+          perms = ['INTERNET', 'ACCESS_COARSE_LOCATION', 'ACCESS_FINE_LOCATION']
+          add = ''.join('    <uses-permission android:name="android.permission.%s" />\n' % p
+                        for p in perms if ('android.permission.%s"' % p) not in m)
+          if add:
+              m = m.replace('<application', add + '    <application', 1)
+          mf.write_text(m, encoding='utf-8')
+          print('Proyek Android disesuaikan.')
+          PY
+          grep -n "versionCode\|versionName\|targetSdk" android/app/build.gradle android/variables.gradle || true
+
+      - name: Sinkron web ke Android
+        working-directory: apk-build
+        run: npx cap sync android
+
+      - name: Ambil kunci tanda tangan dari Secret (jika ada)
+        working-directory: apk-build
+        env:
+          KS_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > cirgo.jks
+            echo "Kunci diambil dari Secret KEYSTORE_B64."
+          else
+            echo "Tidak ada kunci: memakai tanda tangan sementara (debug)."
+          fi
+
+      - name: Bangun APK
+        working-directory: apk-build/android
+        run: |
+          chmod +x gradlew
+          if [ -f ../cirgo.jks ]; then ./gradlew assembleRelease --no-daemon; else ./gradlew assembleDebug --no-daemon; fi
+
+      - name: Tanda tangan tetap (jika kunci ada)
+        working-directory: apk-build
+        env:
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          mkdir -p out
+          if [ -f cirgo.jks ] && [ -n "$KS_PASS" ]; then
+            BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+            $BT/zipalign -f -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk out/aligned.apk
+            $BT/apksigner sign --ks cirgo.jks --ks-key-alias cirgo --ks-pass env:KS_PASS --key-pass env:KS_PASS --out out/cirgo.apk out/aligned.apk
+            $BT/apksigner verify out/cirgo.apk
+            echo "APK memakai tanda tangan tetap."
+          else
+            cp android/app/build/outputs/apk/debug/app-debug.apk out/cirgo.apk
+            echo "PERINGATAN: memakai tanda tangan sementara (debug)."
+          fi
+
+      - name: Unggah APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: cirgo-penumpang-apk
+          path: apk-build/out/cirgo.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Buat GitHub Release
+        if: ${{ inputs.buat_rilis }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.${{ github.run_number }}
+          name: Cirgo Penumpang v1.${{ github.run_number }}
+          files: apk-build/out/cirgo.apk
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
