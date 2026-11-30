@@ -1795,6 +1795,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
     var fv=from.value; fill($('pk-kel-sel'),'pick'); $('pk-kel-sel').value=fv;
     pkKelShow(!gps&&!ptSel&&!!from.value); pkFocus=document.activeElement; pkEl.hidden=false; document.body.style.overflow='hidden'; pkSync();
     setTimeout(function(){ $('pk-gps').focus() },60);
+    /* MM-2f: jemput otomatis. Bila izin lokasi SUDAH diberikan dan jemput belum dipilih, lokasi dicari sendiri begitu dialog terbuka
+       (kelurahan dari poligon). Tanpa izin, tidak ada permintaan izin baru; penumpang menekan "Gunakan lokasi saya". Mengubah pilihan jemput mematikan lokasi otomatis. */
+    try{
+      if(!gps&&!ptSel&&!from.value&&navigator.permissions&&navigator.geolocation&&window.isSecureContext){
+        navigator.permissions.query({name:'geolocation'}).then(function(p){
+          if(p.state==='granted'&&!pkEl.hidden&&!gps&&!ptSel&&!from.value) pkLocate();
+        }).catch(function(){});
+      }
+    }catch(e){}
   }
   function pkClose(){ pkStopW(); pkEl.hidden=true; document.body.style.overflow=''; $('pk-l').hidden=true; if(pkFocus&&pkFocus.focus) try{ pkFocus.focus() }catch(e){} }
   var pkBlocked='';
