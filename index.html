@@ -4,6 +4,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://api.mapbox.com" crossorigin>
 <meta name="theme-color" content="#F3F6FB"><script>try{var t=localStorage.getItem("cirgo_theme");if(t!=="light"&&t!=="ivory"&&t!=="dark")t="light";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}</script><script>try{var u=/[?&]ui=(baru|lama)/.exec(location.search);if(u){if(u[1]==="baru")localStorage.setItem("cirgo_ui","baru");else localStorage.removeItem("cirgo_ui")}if(localStorage.getItem("cirgo_ui")==="baru"||/CirgoApp/.test(navigator.userAgent))document.documentElement.setAttribute("data-ui","baru")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -37,6 +38,34 @@
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+
+/* MM-2g: dialog "Dijemput di mana?" sebagai lembar bawah sesuai rancangan */
+:root[data-ui="baru"]{--ui-chip:#EAF1FB;--ui-chipb:#D5E3F7;--ui-dis:#525B75}
+:root[data-ui="baru"][data-theme="dark"]{--ui-chip:#1B2A47;--ui-chipb:#2A3B5E;--ui-dis:#3A4663}
+:root[data-ui="baru"][data-theme] #pk:not([hidden]){place-items:end center;padding:0;background:rgba(15,27,51,.45)}
+:root[data-ui="baru"][data-theme] #pk .dpm-card{max-width:520px;border-radius:28px 28px 0 0}
+:root[data-ui="baru"][data-theme] #pk .dpm-box{border-radius:28px 28px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom,0px));max-height:92vh;max-height:92dvh;box-shadow:0 -10px 34px rgba(15,27,51,.2)}
+:root[data-ui="baru"][data-theme] #pk .dpm-box::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 16px}
+@media (prefers-reduced-motion:no-preference){:root[data-ui="baru"][data-theme] #pk:not([hidden]) .dpm-box{animation:pkup .28s cubic-bezier(.22,.7,.2,1)}@keyframes pkup{from{transform:translateY(36px);opacity:.4}to{transform:none;opacity:1}}}
+:root[data-ui="baru"][data-theme] #pk .dpm-head{margin-bottom:16px}
+:root[data-ui="baru"][data-theme] #pk .dpm-head h2{font:700 22px/1.2 var(--f-display);letter-spacing:-.3px}
+:root[data-ui="baru"][data-theme] #pk .dpm-x{width:44px;height:44px;border:0;background:var(--ui-seg);font-size:26px}
+:root[data-ui="baru"][data-theme] #pk #pk-dest{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;margin:0 0 14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+:root[data-ui="baru"][data-theme] #pk #pk-dest::before{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2021s7-6.2%207-11.5A7%207%200%200%200%205%209.5C5%2014.8%2012%2021%2012%2021z%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%279.5%27%20r%3D%272.5%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2021s7-6.2%207-11.5A7%207%200%200%200%205%209.5C5%2014.8%2012%2021%2012%2021z%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%279.5%27%20r%3D%272.5%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;background:currentColor;width:26px;height:26px;content:"";display:block;grid-row:1/3;color:var(--ink)}
+:root[data-ui="baru"][data-theme] #pk #pk-dest span{font-size:14px;color:var(--muted)}:root[data-ui="baru"][data-theme] #pk #pk-dest b{font:700 18px/1.3 var(--f-body)}
+:root[data-ui="baru"][data-theme] #pk #pk-gps{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:16px;background:var(--ui-btn-bg);color:var(--ui-btn-fg);font:600 17px var(--f-body);box-shadow:0 6px 16px rgba(15,27,51,.22)}
+:root[data-ui="baru"][data-theme] #pk #pk-gps::before{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%273.2%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%277.5%27%2F%3E%3Cpath%20d%3D%27M12%202v3M12%2019v3M2%2012h3M19%2012h3%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%273.2%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%277.5%27%2F%3E%3Cpath%20d%3D%27M12%202v3M12%2019v3M2%2012h3M19%2012h3%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;background:currentColor;width:24px;height:24px;content:"";display:block}
+:root[data-ui="baru"][data-theme] #pk .pk-or{margin:20px 0 8px!important;font:500 16px var(--f-body);color:var(--ink)}
+:root[data-ui="baru"][data-theme] #pk #pk-q{height:56px;padding:0 52px 0 16px;border:1px solid var(--line);border-radius:16px;font-size:17px;background:var(--surface);box-shadow:0 2px 8px rgba(15,27,51,.06)}
+:root[data-ui="baru"][data-theme] #pk .pk-cb::after{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2711%27%20r%3D%277%27%2F%3E%3Cpath%20d%3D%27M20%2020l-3.6-3.6%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2711%27%20r%3D%277%27%2F%3E%3Cpath%20d%3D%27M20%2020l-3.6-3.6%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;background:currentColor;width:24px;height:24px;content:"";display:block;position:absolute;right:16px;top:16px;pointer-events:none;color:var(--ink)}
+:root[data-ui="baru"][data-theme] #pk .pk-link{display:inline-flex;align-items:center;gap:8px;height:44px;margin:16px 10px 0 0;padding:0 16px;border:1px solid var(--ui-chipb);border-radius:22px;background:var(--ui-chip);color:var(--ink);font:500 15px var(--f-body);text-decoration:none}
+:root[data-ui="baru"][data-theme] #pk .pk-link[hidden]{display:none}
+:root[data-ui="baru"][data-theme] #pk #pk-map::before{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2021s7-6.2%207-11.5A7%207%200%200%200%205%209.5C5%2014.8%2012%2021%2012%2021z%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%279.5%27%20r%3D%272.5%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2021s7-6.2%207-11.5A7%207%200%200%200%205%209.5C5%2014.8%2012%2021%2012%2021z%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%279.5%27%20r%3D%272.5%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;background:currentColor;width:20px;height:20px;content:"";display:block}:root[data-ui="baru"][data-theme] #pk #pk-kel-link::before{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2021h18M5%2021V10l7-6%207%206v11M9%2021v-6h6v6%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2021h18M5%2021V10l7-6%207%206v11M9%2021v-6h6v6%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;background:currentColor;width:20px;height:20px;content:"";display:block}
+:root[data-ui="baru"][data-theme] #pk #pk-kel-sel{height:56px;border-radius:16px}
+:root[data-ui="baru"][data-theme] #pk #pk-go{height:56px;margin-top:20px;border-radius:16px;font:600 18px var(--f-body)}
+:root[data-ui="baru"][data-theme] #pk #pk-go:not(:disabled){background:var(--ui-btn-bg);color:var(--ui-btn-fg)}
+:root[data-ui="baru"][data-theme] #pk #pk-go:disabled{background:var(--ui-dis);color:#fff;opacity:1;cursor:not-allowed}
+:root[data-ui="baru"][data-theme] #pk-l li.mb.mbwait,:root[data-ui="baru"][data-theme] #dst-l li.mb.mbwait{color:var(--muted)}
 
 /* MM-2b Gerbang: kulit tampilan baru (minimalis). Aktif bila html[data-ui="baru"]; ?ui=baru menyalakan, ?ui=lama mematikan; otomatis di APK. */
 :root[data-ui="baru"]{--ui-btn-bg:#14284B;--ui-btn-fg:#FFFFFF;--ui-arrow:#D6A33A}
@@ -742,8 +771,8 @@ button.rh-go{border:0;width:100%;cursor:pointer;text-align:left}
           <p class="pk-wa" id="pk-wa-p" hidden><a id="wa-pk" href="#" target="_blank" rel="noopener">Chat admin lewat WhatsApp</a></p>
           <div class="pk-near" id="pk-near"></div>
           <div class="field"><label for="pk-q" class="pk-or" style="margin:14px 0 0">Atau cari titik jemput</label><div class="pk-cb"><input id="pk-q" type="text" placeholder="Nama tempat atau gang" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="pk-l" aria-autocomplete="list"><ul class="cbl" id="pk-l" role="listbox" hidden></ul></div></div>
-          <button type="button" class="pk-link" id="pk-map" hidden>Atau pilih di peta</button>
-          <button type="button" class="pk-link" id="pk-kel-link">Atau pilih kelurahan saja</button>
+          <button type="button" class="pk-link" id="pk-map" hidden>Pilih di peta</button>
+          <button type="button" class="pk-link" id="pk-kel-link">Pilih kelurahan saja</button>
           <div class="field" id="pk-kel-f" style="display:none"><label for="pk-kel-sel" class="pk-or" style="margin:0">Pilih kelurahan</label><select id="pk-kel-sel"><option value="">Pilih kelurahan</option></select></div>
           <div class="pk-pick" id="pk-pick" hidden></div>
           <div id="pk-price"></div>
@@ -1477,6 +1506,14 @@ var MPS={map:null,loading:false,waiters:[],o:null,sess:null,tm:0,ltm:0,labSeq:0,
 function mpUuid(){try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})}}
 function mpEnc(s){return encodeURIComponent(s)}
 function mpClean(s){var seen={},out=[];String(s||'').split(',').forEach(function(p){p=p.trim();if(!p||/^\d{5}$/.test(p)||/^indonesia$/i.test(p))return;var k=p.toLowerCase();if(seen[k])return;seen[k]=1;out.push(p)});return out.join(', ')}
+/* MM-2g: pencatat kesehatan peta. Hanya hitungan (tanpa isi pencarian), dikirim berkala oleh mapFlush(); dipakai untuk menilai kapan perlu beralih ke paket berbayar. */
+var MAPSTAT={suggest_ok:0,suggest_err:0,retrieve_ok:0,retrieve_err:0,load_ok:0,load_err:0,token_err:0,last_status:null,last_kind:'',dirty:false};
+function mapLog(kind,status){ try{ if(typeof MAPSTAT[kind]==='number'){ MAPSTAT[kind]++; MAPSTAT.dirty=true } if(/_err$/.test(kind)){ MAPSTAT.last_status=(status==null?0:status); MAPSTAT.last_kind=kind } }catch(e){} }
+var MBAB=null;
+function mbFetch(kind,url){
+  var opt; if(kind==='suggest'&&typeof AbortController!=='undefined'){ try{ if(MBAB) MBAB.abort() }catch(e){} MBAB=new AbortController(); opt={signal:MBAB.signal} }
+  return fetch(url,opt).then(function(r){ mapLog(kind+(r.ok?'_ok':'_err'),r.status); return r },function(e){ if(!(e&&e.name==='AbortError')) mapLog(kind+'_err',0); throw e });
+}
 function mpKm(m){return m<1000?(Math.round(m/10)*10)+' m':(m/1000).toFixed(m<10000?1:0).replace('.',',')+' km'}
 function mpRank(a){return a.slice().sort(function(x,y){return(x.distance!=null?x.distance:1e12)-(y.distance!=null?y.distance:1e12)})}
 function mpDist(a,b){var R=6371000,dl=(b[1]-a[1])*Math.PI/180,dn=(b[0]-a[0])*Math.PI/180,x=Math.pow(Math.sin(dl/2),2)+Math.cos(a[1]*Math.PI/180)*Math.cos(b[1]*Math.PI/180)*Math.pow(Math.sin(dn/2),2);return 2*R*Math.asin(Math.sqrt(x))}
@@ -1502,7 +1539,7 @@ function mpMoved(){
     }).catch(function(){})
   },700)
 }
-function mpFail(o){mpClose();if(o&&o.onFail)o.onFail()}
+function mpFail(o){mapLog('load_err',0);mpClose();if(o&&o.onFail)o.onFail()}
 function cgMapPick(o){
   MPS.o=o;MPS.sess=null;MPS.keep=o.label||'';MPS.anchor=o.center||null;MPS.lab=MPS.keep;
   $('mp-err').textContent='';$('mp-q').value='';$('mp-l').hidden=true;
@@ -1511,7 +1548,7 @@ function cgMapPick(o){
     try{
       var ctr=o.center||[108.5575,-6.7320];mapboxgl.accessToken=o.token;
       if(!MPS.map){
-        MPS.map=new mapboxgl.Map({container:'mp-map',accessToken:o.token,style:'mapbox://styles/mapbox/streets-v12',center:ctr,zoom:o.zoom||13,dragRotate:false,pitchWithRotate:false,logoPosition:'bottom-left'});
+        mapLog('load_ok');MPS.map=new mapboxgl.Map({container:'mp-map',accessToken:o.token,style:'mapbox://styles/mapbox/streets-v12',center:ctr,zoom:o.zoom||13,dragRotate:false,pitchWithRotate:false,logoPosition:'bottom-left'});
         try{MPS.map.touchZoomRotate.disableRotation()}catch(e){}
         MPS.map.on('moveend',mpMoved);MPS.map.on('load',function(){MPS.map.resize()});
         MPS.map.on('error',function(ev){var m=String((ev&&ev.error&&(ev.error.message||ev.error.status))||'');if(/401|403|token|forbidden|unauthori/i.test(m))$('mp-err').textContent='Peta ditolak Mapbox (token atau pembatasan alamat). Hubungi admin.'})
@@ -1533,16 +1570,16 @@ $('mp-q').addEventListener('input',function(){
   clearTimeout(MPS.tm);var q=this.value.trim(),L=$('mp-l');if(q.length<3){L.hidden=true;return}
   MPS.tm=setTimeout(function(){
     var o=MPS.o;if(!o)return;if(!MPS.sess)MPS.sess=mpUuid();
-    fetch('https://api.mapbox.com/search/searchbox/v1/suggest?q='+mpEnc(q)+'&session_token='+MPS.sess+'&language=id&country=id&limit=10&proximity='+(o.prox||'108.5575,-6.7320')+'&types=poi,address,street,neighborhood,locality,place&access_token='+mpEnc(o.token)).then(function(r){return r.ok?r.json():null}).then(function(j){
+    mbFetch('suggest','https://api.mapbox.com/search/searchbox/v1/suggest?q='+mpEnc(q)+'&session_token='+MPS.sess+'&language=id&country=id&limit=10&proximity='+(o.prox||'108.5575,-6.7320')+'&types=poi,address,street,neighborhood,locality,place&access_token='+mpEnc(o.token)).then(function(r){return r.ok?r.json():null}).then(function(j){
       MPS.res=mpRank((j&&j.suggestions)||[]).slice(0,6);
       L.innerHTML=MPS.res.map(function(s,i){return '<li data-i="'+i+'">'+esc(s.name||'')+'<small>'+(s.distance!=null?esc(mpKm(s.distance))+' · ':'')+esc(s.place_formatted||'')+'</small></li>'}).join('');L.hidden=!MPS.res.length
     }).catch(function(){})
-  },450)
+  },220)
 });
 $('mp-l').addEventListener('click',function(e){
   var li=e.target.closest('li[data-i]');if(!li)return;var s=MPS.res[+li.dataset.i];if(!s||!s.mapbox_id||!MPS.o)return;
   var o=MPS.o,label=mpClean((s.name||'')+(s.place_formatted?', '+s.place_formatted:''));
-  fetch('https://api.mapbox.com/search/searchbox/v1/retrieve/'+mpEnc(s.mapbox_id)+'?session_token='+(MPS.sess||mpUuid())+'&access_token='+mpEnc(o.token)).then(function(r){return r.ok?r.json():null}).then(function(j){
+  mbFetch('retrieve','https://api.mapbox.com/search/searchbox/v1/retrieve/'+mpEnc(s.mapbox_id)+'?session_token='+(MPS.sess||mpUuid())+'&access_token='+mpEnc(o.token)).then(function(r){return r.ok?r.json():null}).then(function(j){
     MPS.sess=null;var g=j&&j.features&&j.features[0]&&j.features[0].geometry&&j.features[0].geometry.coordinates;if(!g||!MPS.map)return;
     MPS.keep=label;MPS.anchor=[g[0],g[1]];$('mp-l').hidden=true;$('mp-q').value='';MPS.map.jumpTo({center:[g[0],g[1]],zoom:17});mpMoved()
   }).catch(function(){MPS.sess=null})
@@ -1556,32 +1593,38 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
   function mbLoad(cb){
     if(MB.loaded){ cb(MB.token); return }
     sb.from('app_config').select('value').eq('key','mapbox_token').maybeSingle().then(function(r){
-      MB.loaded=true; MB.token=(!r.error&&r.data&&/^pk\./.test(r.data.value||''))?r.data.value:null; cb(MB.token);
+      MB.loaded=true; MB.token=(!r.error&&r.data&&/^pk\./.test(r.data.value||''))?r.data.value:null; if(!MB.token&&user) mapLog('token_err',r.error?1:0); cb(MB.token);
     },function(){ MB.loaded=true; MB.token=null; cb(null) });
   }
   function mbClear(){ Array.prototype.forEach.call(dstL.querySelectorAll('li.mb'),function(e){ e.parentNode.removeChild(e) }); MB.res=[] }
+  function mbWait(on){ var w=dstL.querySelector('li.mbwait'); if(!on){ if(w) w.parentNode.removeChild(w); return } if(w) return; var e=document.createElement('li'); e.className='cb-head mb mbwait'; e.textContent='Mencari di peta...'; dstL.insertBefore(e,dstL.firstChild) }
   function mbQueue(q){
     clearTimeout(MB.tm); MB.seq++; mbClear();
     if(q.length<3) return;
+    if(MB.token) mbWait(true);
+    var my=MB.seq;
     MB.tm=setTimeout(function(){
       mbLoad(function(tok){
-        if(!tok||dstT.value.trim()!==q) return;
+        if(!tok){ if(my===MB.seq) mbWait(false); return }
+        if(dstT.value.trim()!==q) return;
         if(!MB.sess) MB.sess=mpUuid();
-        var my=++MB.seq;
-        fetch('https://api.mapbox.com/search/searchbox/v1/suggest?q='+mpEnc(q)+'&session_token='+MB.sess+'&language=id&country=id&limit=10&proximity='+(MB.prox||MB_CENTER)+'&types=poi,address,street,neighborhood,locality,place&access_token='+mpEnc(tok)).then(function(r){ return r.ok?r.json():null }).then(function(j){
-          if(!j||my!==MB.seq||dstT.value.trim()!==q||dstL.hidden) return;
+        mbFetch('suggest','https://api.mapbox.com/search/searchbox/v1/suggest?q='+mpEnc(q)+'&session_token='+MB.sess+'&language=id&country=id&limit=6&proximity='+(MB.prox||MB_CENTER)+'&types=poi,address,street,neighborhood,locality,place&access_token='+mpEnc(tok)).then(function(r){ return r.ok?r.json():null }).then(function(j){
+          if(my!==MB.seq||dstT.value.trim()!==q||dstL.hidden) return;
+          mbWait(false); if(!j) return;
           MB.res=mpRank(j.suggestions||[]).slice(0,4); mbDraw();
-        }).catch(function(){});
+        }).catch(function(){ if(my===MB.seq) mbWait(false) });
       });
-    },450);
+    },220);
   }
+  /* Mapbox jadi prioritas: hasil peta tampil di atas daftar tempat Cirgo */
   function mbDraw(){
     Array.prototype.forEach.call(dstL.querySelectorAll('li.mb'),function(e){ e.parentNode.removeChild(e) });
     if(!MB.res.length) return;
-    var anchor=dstL.querySelector('li[data-i="map"]')||dstL.querySelector('li[data-i="kel"]');
-    function add(cls,html,idx){ var e=document.createElement('li'); e.className=cls+' mb'; if(idx!==null){ e.dataset.mb=idx; e.setAttribute('role','option') } e.innerHTML=html; dstL.insertBefore(e,anchor) }
+    var frag=document.createDocumentFragment();
+    function add(cls,html,idx){ var e=document.createElement('li'); e.className=cls+' mb'; if(idx!==null){ e.dataset.mb=idx; e.setAttribute('role','option') } e.innerHTML=html; frag.appendChild(e) }
     add('cb-head','Hasil pencarian peta',null);
     MB.res.forEach(function(sg,i){ add('','<span>'+esc(sg.name||'')+'</span><small>'+(sg.distance!=null?esc(mpKm(sg.distance))+' · ':'')+esc(sg.place_formatted||'')+'</small>',i) });
+    dstL.insertBefore(frag,dstL.firstChild);
   }
   /* MM-2e: titik tujuan dari peta dicocokkan ke kelurahan lewat poligon (area_at_point), sehingga tempat seperti CSB langsung bertarif bila di dalam zona.
      Mode Zona 1 dan Zona 2 hanya menerima tempat yang kelurahannya sesuai; mode bebas dan Zona 3 tetap boleh "lokasi lain" bila di luar poligon. */
@@ -1625,12 +1668,21 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
     var sg=MB.res[+idx]; if(!sg||!sg.mapbox_id) return;
     var label=mpClean((sg.name||dstT.value.trim())+(sg.place_formatted?', '+sg.place_formatted:''));
     dstClose();
-    fetch('https://api.mapbox.com/search/searchbox/v1/retrieve/'+mpEnc(sg.mapbox_id)+'?session_token='+(MB.sess||mpUuid())+'&access_token='+mpEnc(MB.token)).then(function(r){ return r.ok?r.json():null }).then(function(j){
+    mbFetch('retrieve','https://api.mapbox.com/search/searchbox/v1/retrieve/'+mpEnc(sg.mapbox_id)+'?session_token='+(MB.sess||mpUuid())+'&access_token='+mpEnc(MB.token)).then(function(r){ return r.ok?r.json():null }).then(function(j){
       MB.sess=null; var g=j&&j.features&&j.features[0]&&j.features[0].geometry&&j.features[0].geometry.coordinates;
       if(g) mbOpenDest([g[0],g[1]],label); else mbSetDest(0,0,label,false);
     }).catch(function(){ MB.sess=null; mbSetDest(0,0,label,false) });
   }
   mbLoad(function(){});
+  /* MM-2g: kirim hitungan kesehatan peta (tanpa isi pencarian) tiap 90 detik atau saat halaman disembunyikan; berhenti sendiri bila tabelnya belum ada */
+  var MAPFLUSH_OFF=false;
+  function mapFlush(){
+    if(MAPFLUSH_OFF||!MAPSTAT.dirty||!user) return;
+    var row={channel:CHANNEL,suggest_ok:MAPSTAT.suggest_ok,suggest_err:MAPSTAT.suggest_err,retrieve_ok:MAPSTAT.retrieve_ok,retrieve_err:MAPSTAT.retrieve_err,load_ok:MAPSTAT.load_ok,load_err:MAPSTAT.load_err,token_err:MAPSTAT.token_err,last_status:MAPSTAT.last_status,last_kind:MAPSTAT.last_kind||null};
+    ['suggest_ok','suggest_err','retrieve_ok','retrieve_err','load_ok','load_err','token_err'].forEach(function(k){ MAPSTAT[k]=0 }); MAPSTAT.dirty=false; MAPSTAT.last_status=null; MAPSTAT.last_kind='';
+    try{ sb.from('map_usage').insert(row).then(function(r){ if(r&&r.error) MAPFLUSH_OFF=true },function(){}) }catch(e){ MAPFLUSH_OFF=true }
+  }
+  setInterval(mapFlush,90000); document.addEventListener('visibilitychange',function(){ if(document.hidden) mapFlush() }); window.addEventListener('pagehide',mapFlush);
   /* Bila izin lokasi SUDAH diberikan, saran diurutkan dari titik terdekat penumpang. Hanya koordinat yang dibulatkan (sekitar 1 km) yang dikirim,
      dan hanya bila penumpang berada di Cirebon dan sekitarnya (radius 80 km); selain itu dipakai pusat kota. Tanpa izin, tidak ada permintaan lokasi baru. */
   function mbProxInit(){
@@ -1844,32 +1896,35 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
      jadi penumpang tidak perlu memilih kelurahan lebih dulu. Yang dikirim ke Mapbox hanya teks ketikan dan titik pusat yang dibulatkan (Cirgo 2, aturan 15 dan 16). */
   var PKMB={tm:0,seq:0,res:[],q:''};
   function pkMbClear(){ clearTimeout(PKMB.tm); PKMB.seq++; PKMB.res=[]; PKMB.q=''; Array.prototype.forEach.call(pkL.querySelectorAll('li.mb'),function(e){ e.parentNode.removeChild(e) }) }
+  function pkMbWait(on){ var w=pkL.querySelector('li.mbwait'); if(!on){ if(w) w.parentNode.removeChild(w); return } if(w) return; var e=document.createElement('li'); e.className='cb-head mb mbwait'; e.textContent='Mencari di peta...'; pkL.insertBefore(e,pkL.firstChild); pkL.hidden=false }
   function pkMbDraw(){
     Array.prototype.forEach.call(pkL.querySelectorAll('li.mb'),function(e){ e.parentNode.removeChild(e) });
     if(!PKMB.res.length) return;
-    function add(cls,html,idx){ var e=document.createElement('li'); e.className=cls+' mb'; if(idx!==null){ e.dataset.mb=idx; e.setAttribute('role','option') } e.innerHTML=html; pkL.appendChild(e) }
+    var frag=document.createDocumentFragment();
+    function add(cls,html,idx){ var e=document.createElement('li'); e.className=cls+' mb'; if(idx!==null){ e.dataset.mb=idx; e.setAttribute('role','option') } e.innerHTML=html; frag.appendChild(e) }
     add('cb-head','Hasil pencarian peta',null);
     PKMB.res.forEach(function(sg,i){ add('','<span>'+esc(sg.name||'')+'</span><small>'+(sg.distance!=null?esc(mpKm(sg.distance))+' · ':'')+esc(sg.place_formatted||'')+'</small>',i) });
-    pkL.hidden=false;
+    pkL.insertBefore(frag,pkL.firstChild); pkL.hidden=false;
   }
   function pkMbQueue(q){
     if(q.length<3||!MB.token){ pkMbClear(); return }
     if(PKMB.q===q&&PKMB.res.length){ pkMbDraw(); return }
-    clearTimeout(PKMB.tm); var my=++PKMB.seq;
+    clearTimeout(PKMB.tm); var my=++PKMB.seq; pkMbWait(true);
     PKMB.tm=setTimeout(function(){
-      if(pkQ.value.trim()!==q) return;
+      if(pkQ.value.trim()!==q){ if(my===PKMB.seq) pkMbWait(false); return }
       if(!MB.sess) MB.sess=mpUuid();
-      fetch('https://api.mapbox.com/search/searchbox/v1/suggest?q='+mpEnc(q)+'&session_token='+MB.sess+'&language=id&country=id&limit=10&proximity='+(MB.prox||MB_CENTER)+'&types=poi,address,street,neighborhood,locality,place&access_token='+mpEnc(MB.token)).then(function(r){ return r.ok?r.json():null }).then(function(j){
-        if(!j||my!==PKMB.seq||pkQ.value.trim()!==q) return;
+      mbFetch('suggest','https://api.mapbox.com/search/searchbox/v1/suggest?q='+mpEnc(q)+'&session_token='+MB.sess+'&language=id&country=id&limit=6&proximity='+(MB.prox||MB_CENTER)+'&types=poi,address,street,neighborhood,locality,place&access_token='+mpEnc(MB.token)).then(function(r){ return r.ok?r.json():null }).then(function(j){
+        if(my!==PKMB.seq||pkQ.value.trim()!==q) return;
+        pkMbWait(false); if(!j) return;
         PKMB.q=q; PKMB.res=mpRank(j.suggestions||[]).slice(0,4); pkMbDraw();
-      }).catch(function(){});
-    },450);
+      }).catch(function(){ if(my===PKMB.seq) pkMbWait(false) });
+    },220);
   }
   function pkMbPick(idx){
     var sg=PKMB.res[+idx]; if(!sg||!sg.mapbox_id||!MB.token) return;
     var nameOnly=mpClean(sg.name||pkQ.value.trim()), label=mpClean((sg.name||pkQ.value.trim())+(sg.place_formatted?', '+sg.place_formatted:''));
     pkL.hidden=true;
-    fetch('https://api.mapbox.com/search/searchbox/v1/retrieve/'+mpEnc(sg.mapbox_id)+'?session_token='+(MB.sess||mpUuid())+'&access_token='+mpEnc(MB.token)).then(function(r){ return r.ok?r.json():null }).then(function(j){
+    mbFetch('retrieve','https://api.mapbox.com/search/searchbox/v1/retrieve/'+mpEnc(sg.mapbox_id)+'?session_token='+(MB.sess||mpUuid())+'&access_token='+mpEnc(MB.token)).then(function(r){ return r.ok?r.json():null }).then(function(j){
       MB.sess=null; var g=j&&j.features&&j.features[0]&&j.features[0].geometry&&j.features[0].geometry.coordinates;
       cgMapPick({token:MB.token,center:g?[g[0],g[1]]:null,zoom:g?17:13,label:label,prox:MB.prox||MB_CENTER,
         onPick:function(lat,lng){
