@@ -1960,7 +1960,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
     $('zn-t').textContent=ZN_T[m]; $('zn-s').textContent=ZN_S[m];
     $('zn-dir').hidden=(m!=='z2'); $('zn-soon').hidden=(m!=='nego'); $('zn-body').hidden=(m==='nego');
     if(m==='z1') h='<h3>Wilayah Zona 1</h3><p>Jemput dan tujuan harus di wilayah ini. Tarif flat dan pasti.</p>'+znChips(1);
-    else if(m==='z2') h='<h3>Wilayah '+(znDir==='12'?'tujuan':'jemput')+' di Zona 2</h3><p>'+(znDir==='12'?'Dijemput di Zona 1, diantar ke wilayah ini.':'Dijemput di wilayah ini, diantar ke Zona 1.')+' Tarif dikonfirmasi admin.</p>'+znChips(2);
+    else if(m==='z2') h='<h3>Wilayah '+(znDir==='12'?'tujuan':'jemput')+' di Zona 2</h3><p>'+(znDir==='12'?'Dijemput di Zona 1, diantar ke wilayah ini.':'Dijemput di wilayah ini, diantar ke Zona 1.')+' Tarif tetap dan pasti, tampil setelah jemput dan tujuan dipilih.</p>'+znChips(2);
     else if(m==='z3') h='<h3>Tujuan bebas</h3><p>Antar ke mana pun, termasuk tempat yang tidak ada di daftar. Pesanan dijadwalkan minimal 1 jam sebelum jemput dan tarif dikonfirmasi admin.</p>';
     $('zn-info').innerHTML=h; $('zn-info').hidden=!h;
     Array.prototype.forEach.call($('zn-dir').querySelectorAll('button'),function(b){ b.setAttribute('aria-pressed',String(b.dataset.d===znDir)) });
