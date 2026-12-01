@@ -5,7 +5,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://api.mapbox.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <meta name="theme-color" content="#F3F6FB"><script>try{var t=localStorage.getItem("cirgo_theme");if(t!=="light"&&t!=="ivory"&&t!=="dark")t="light";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}</script><script>try{var u=/[?&]ui=(baru|lama)/.exec(location.search);if(u){if(u[1]==="baru")localStorage.setItem("cirgo_ui","baru");else localStorage.removeItem("cirgo_ui")}if(localStorage.getItem("cirgo_ui")==="baru"||/CirgoApp/.test(navigator.userAgent))document.documentElement.setAttribute("data-ui","baru")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -95,6 +95,55 @@
 :root[data-ui="baru"][data-theme] .paybox{border:0;border-radius:20px;background:var(--ui-soft)}
 :root[data-ui="baru"][data-theme] .pb-h{font:700 17px var(--f-title)}
 
+/* MM-3: Detail Pesanan dan Tawaran Driver, lembar bawah ringkas gaya iOS */
+:root[data-ui="baru"][data-theme] #f-more,:root[data-ui="baru"][data-theme] #pk,:root[data-ui="baru"][data-theme] .overlay.cgpop{z-index:400}
+:root[data-ui="baru"][data-theme] #f-more:not([hidden]){background:rgba(15,23,42,.4);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+:root[data-ui="baru"][data-theme] #f-more .dpm-box{padding-bottom:0}
+:root[data-ui="baru"][data-theme] #f-more .dpm-head{margin-bottom:10px}
+:root[data-ui="baru"][data-theme] #f-more .dpm-head h2{font-size:18px}
+:root[data-ui="baru"][data-theme] #f-more .dpm-x{width:32px;height:32px;font-size:20px;background:var(--ui-seg)}
+:root[data-ui="baru"][data-theme] #f-more .dpm-sum{background:var(--ui-btn-bg);color:var(--ui-btn-fg);border-radius:16px;padding:14px;margin:0 0 12px}
+:root[data-ui="baru"][data-theme] #f-more .dpm-sum b{font-size:16px}:root[data-ui="baru"][data-theme] #f-more .dpm-sum span{font-size:13px}
+:root[data-ui="baru"][data-theme] #f-more fieldset{margin:0 0 8px}
+:root[data-ui="baru"][data-theme] #f-more legend{display:none}
+:root[data-ui="baru"][data-theme] #f-more .field{margin:0 0 10px}
+:root[data-ui="baru"][data-theme] #f-more .field label{display:block;margin:0 0 6px;font:600 13px var(--f-body);color:var(--ink)}
+:root[data-ui="baru"][data-theme] #f-more .field input,:root[data-ui="baru"][data-theme] #f-more .field select{height:48px;font-size:15px;border-radius:14px}
+:root[data-ui="baru"][data-theme] #f-more .hint{display:none}
+:root[data-ui="baru"][data-theme] #f-more #hint-from,:root[data-ui="baru"][data-theme] #f-more #when-wrap .hint{display:block;margin:5px 2px 0;font-size:12px;line-height:16px;color:var(--muted)}
+:root[data-ui="baru"][data-theme] #f-more .gps{margin:8px 0 0}:root[data-ui="baru"][data-theme] #f-more .gps-c{font-size:14px}
+:root[data-ui="baru"][data-theme] #f-more .seg button{min-height:40px}
+:root[data-ui="baru"][data-theme] #f-more fieldset:last-of-type legend{display:block;margin:0 0 6px;font:600 11px var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+:root[data-ui="baru"][data-theme] #f-more .dp-foot{position:sticky;bottom:0;z-index:2;margin:6px -20px 0;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);box-shadow:0 -8px 14px -10px rgba(15,23,42,.18)}
+:root[data-ui="baru"][data-theme] #f-more #go{height:48px;margin:0;border-radius:16px;background:var(--ui-btn-bg);color:var(--ui-btn-fg);font:600 16px var(--f-body)}
+:root[data-ui="baru"][data-theme] #f-more .help-inline{margin:8px 0 0;font-size:12px;text-align:center}
+:root[data-ui="baru"][data-theme] .overlay.cgpop{place-items:end center;padding:0;background:rgba(15,23,42,.4);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+:root[data-ui="baru"][data-theme] .overlay.cgpop .cgbox{width:100%;max-width:520px;margin:0}
+:root[data-ui="baru"][data-theme] .overlay.cgpop .sheet{border:0;border-radius:28px 28px 0 0;box-shadow:0 -10px 34px rgba(15,23,42,.22);padding:10px 20px calc(18px + env(safe-area-inset-bottom,0px));max-height:94vh;max-height:94dvh;overflow:auto;background:var(--surface);text-align:left}
+:root[data-ui="baru"][data-theme] .overlay.cgpop .sheet h2{text-align:center;font:700 20px/1.2 var(--f-title);letter-spacing:-.3px;margin:0 0 14px}
+:root[data-ui="baru"][data-theme] .overlay.cgpop .of-tag{display:table;margin:0 auto 8px;padding:4px 12px;border-radius:999px;background:#F3ECDC;color:#7C5710;font:600 11px var(--f-body);letter-spacing:.09em;text-transform:uppercase}
+.of-grip{display:none}
+:root[data-ui="baru"][data-theme] .of-grip{display:block;height:26px;margin:-2px 0 0;touch-action:none;cursor:grab}
+:root[data-ui="baru"][data-theme] .of-grip::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:8px auto 0}
+:root[data-ui="baru"][data-theme] .of2-card{margin:0 0 14px;padding:14px 16px;border-radius:16px;background:var(--ui-soft)}
+:root[data-ui="baru"][data-theme] .of2-top{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+:root[data-ui="baru"][data-theme] .of2-top small{display:block;font:600 11px var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+:root[data-ui="baru"][data-theme] .of2-top b{display:block;margin-top:3px;font:700 17px/1.2 var(--f-title);font-variant-numeric:tabular-nums;color:var(--ink)}
+:root[data-ui="baru"][data-theme] .of2-r{text-align:right}:root[data-ui="baru"][data-theme] .of2-amt{color:#8A6417!important;font-size:19px!important}
+:root[data-ui="baru"][data-theme] .of2-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+:root[data-ui="baru"][data-theme] .of2-row span{color:var(--muted)}:root[data-ui="baru"][data-theme] .of2-row b{font-weight:600;text-align:right;color:var(--ink)}
+:root[data-ui="baru"][data-theme] .of2-pay{display:flex;align-items:center;justify-content:center;gap:8px;padding-top:12px;font-size:13px;font-weight:500;color:var(--ink)}
+:root[data-ui="baru"][data-theme] .overlay.cgpop .of-cd{margin:0 0 12px;text-align:center}
+:root[data-ui="baru"][data-theme] .overlay.cgpop .of-cd small{display:block;font:600 11px var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+:root[data-ui="baru"][data-theme] .overlay.cgpop .of-cd b{display:block;margin:2px 0 6px;font:700 26px/1.1 var(--f-title);font-variant-numeric:tabular-nums;color:var(--ink)}
+:root[data-ui="baru"][data-theme] .of2-act{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+:root[data-ui="baru"][data-theme] .of2-act .btn{height:48px;margin:0;border-radius:16px;font:600 15px var(--f-body)}
+:root[data-ui="baru"][data-theme] .of2-act #of-no{border:1px solid var(--line);background:var(--ui-seg);color:var(--ink)}
+:root[data-ui="baru"][data-theme] .of2-act #of-yes{background:var(--ui-btn-bg);color:var(--ui-btn-fg)}
+:root[data-ui="baru"][data-theme] .overlay.cgpop .of-note{margin:10px 0 0;font-size:12px;text-align:center;color:var(--muted)}
+:root[data-ui="baru"][data-theme] .overlay.cgpop .sheet.min .of2-card,:root[data-ui="baru"][data-theme] .overlay.cgpop .sheet.min .of-note{display:none}
+:root[data-ui="baru"][data-theme] #f-more,:root[data-ui="baru"][data-theme] .overlay.cgpop{--f-title:"Plus Jakarta Sans","Inter",system-ui,sans-serif;--f-body:"Plus Jakarta Sans","Inter",system-ui,sans-serif;font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
 /* MM-2h: layar peta (tombol Pesan), geser dialog jemput, huruf judul */
 :root[data-ui="baru"]{--f-title:'Bricolage Grotesque','Jost',system-ui,sans-serif}
 .pk-grip{display:none}
@@ -140,7 +189,7 @@
 @media (prefers-reduced-motion:reduce){.lp-sheet{transition:none}}
 
 /* MM-2b Gerbang: kulit tampilan baru (minimalis). Aktif bila html[data-ui="baru"]; ?ui=baru menyalakan, ?ui=lama mematikan; otomatis di APK. */
-:root[data-ui="baru"]{--ui-btn-bg:#14284B;--ui-btn-fg:#FFFFFF;--ui-arrow:#D6A33A}
+:root[data-ui="baru"]{--ui-btn-bg:#0F1E36;--ui-btn-fg:#FFFFFF;--ui-arrow:#D6A33A}
 :root[data-ui="baru"][data-theme="dark"]{--ui-btn-bg:#E3B04B;--ui-btn-fg:#14284B;--ui-arrow:#14284B}
 :root[data-ui="baru"][data-theme] .greetrow{padding:6px 2px 14px}:root[data-ui="baru"][data-theme] .greetrow .hi{font-size:14px;color:var(--muted)}:root[data-ui="baru"][data-theme] .greetrow .nm{font:700 28px/34px var(--f-title);letter-spacing:-.4px}
 :root[data-ui="baru"][data-theme] .route-hero,:root[data-ui="baru"][data-theme] .route-hero.live{background:var(--surface);color:var(--ink);border:0;border-radius:24px;box-shadow:0 1px 2px rgba(15,27,51,.06),0 8px 24px rgba(15,27,51,.06);padding:20px;gap:14px;margin-bottom:12px}
@@ -803,29 +852,29 @@ button.rh-go{border:0;width:100%;cursor:pointer;text-align:left}
       <div class="homeform dpm" id="f-more" hidden role="dialog" aria-modal="true" aria-labelledby="dp-t">
 <div class="dpm-card" id="dp-card"><div class="dpm-box">
 <div class="pk-grip" aria-hidden="true"></div>
-<div class="dpm-head"><h2 id="dp-t">Detail pesanan</h2><button type="button" class="dpm-x" id="dp-x" aria-label="Tutup">&times;</button></div>
+<div class="dpm-head"><h2 id="dp-t">Detail Pesanan</h2><button type="button" class="dpm-x" id="dp-x" aria-label="Tutup">&times;</button></div>
 <div class="dpm-sum" id="dp-sum"></div>
 <fieldset>
             <legend>Detail jemput</legend>
             <div class="field" style="display:none"><label for="nama">Nama</label><input id="nama" type="text" autocomplete="name"></div>
             <div class="field" style="display:none"><label for="wa">Nomor WhatsApp</label><input id="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></div>
-            <div class="field"><label for="det-from">Alamat atau patokan jemput</label><input id="det-from" type="text" placeholder="Nama jalan, perumahan, atau patokan"><span class="hint">Tulis nama tempat atau jalan seperti yang tampil di Google Maps supaya pengemudi mudah menemukan. Tidak memengaruhi harga.</span>
+            <div class="field"><label for="det-from">Patokan Jemput</label><input id="det-from" type="text" placeholder="Contoh: Depan minimarket / pagar hitam"><span class="hint" id="hint-from">Tulis patokan jelas agar driver mudah menemukan.</span>
               <div class="pt" id="pt-wrap" hidden><span class="pt-l">Atau pilih titik jemput terdekat <span class="hint">(opsional)</span></span><div class="pt-list" id="pt-list" role="group" aria-label="Titik jemput terdaftar"></div><p class="gps-s" id="pt-s" role="status"></p></div>
               <div class="gps"><label class="gps-c" for="gps-chk"><input type="checkbox" id="gps-chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Aktifkan ini jika titik jemput sama dengan lokasi saya sekarang</span></label>
               <div class="gps-r"><p class="gps-s" id="gps-s" role="status"></p><button type="button" class="gps-x" id="gps-x" hidden>Perbarui</button></div>
               <p class="hint">Lokasi hanya dikirim ke pengemudi untuk pesanan ini. Alamat yang Anda ketik tetap dipakai sebagai cadangan.</p></div></div>
-            <div class="field"><label for="det-to">Alamat atau patokan tujuan <span class="hint">(boleh dikosongkan)</span></label><input id="det-to" type="text" placeholder="Nama jalan, gedung, atau patokan"><span class="hint">Tulis seperti yang tampil di Google Maps agar titiknya tidak terlalu jauh.</span></div>
-            <div class="field"><label for="when">Waktu jemput</label><select id="when"><option value="now">Secepatnya</option><option value="later">Jadwalkan</option></select></div>
+            <div class="field"><label for="det-to">Patokan Tujuan (Opsional)</label><input id="det-to" type="text" placeholder="Nama jalan, gedung, atau patokan"></div>
+            <div class="field"><label for="when">Waktu Jemput</label><select id="when"><option value="now">Secepatnya</option><option value="later">Jadwalkan</option></select></div>
             <div class="field" id="when-wrap" hidden><label for="when-at">Tanggal dan jam</label><input id="when-at" type="datetime-local"><span class="hint">Admin akan mengonfirmasi jadwal ini.</span></div>
           </fieldset>
           <fieldset>
-            <legend>Cara bayar</legend>
+            <legend>Pembayaran</legend>
             <div class="seg" id="pp" role="group" aria-label="Cara bayar"><button type="button" data-pp="cash" aria-pressed="true">Tunai</button><button type="button" data-pp="noncash" aria-pressed="false">Non-tunai</button></div>
             <span class="hint pp-hint" id="pp-hint">Bayar tunai ke pengemudi saat perjalanan selesai.</span>
           </fieldset>
-          <button type="submit" class="btn" id="go">Kirim pesanan</button>
+          <div class="dp-foot"><button type="submit" class="btn" id="go">Simpan &amp; Pesan Sekarang</button>
           <p class="err" id="err" role="alert"></p>
-          <p class="help-inline">Bingung mengisi? <a href="#" id="wa-order" target="_blank" rel="noopener" style="color:var(--gold-ink);font-weight:700">Chat admin lewat WhatsApp</a></p>
+          <p class="help-inline">Bingung mengisi? <a href="#" id="wa-order" target="_blank" rel="noopener" style="color:var(--gold-ink);font-weight:700">Chat admin lewat WhatsApp</a></p></div>
               </div>
 </div></div>
     </form>
@@ -2769,7 +2818,7 @@ $('pf-wa').addEventListener('click',pfReveal);$('pf-wa').addEventListener('keydo
     var ov=document.createElement('div'); ov.className='overlay cgpop';
     ov.innerHTML='<div class="cgbox"><div class="sheet" role="dialog" aria-modal="true">'+html+'</div></div>';
     document.body.appendChild(ov);
-    var pop=ov.firstChild, fx=CgF(pop,{period:6500,fire:true});
+    var pop=ov.firstChild, fx=uiNew()?{burst:function(){},stop:function(){}}:CgF(pop,{period:6500,fire:true});
     setTimeout(function(){ fx.burst(18,pop.clientWidth/2,0,170) },250);
     var api={el:ov,close:function(){fx.stop();if(ov.parentNode)ov.parentNode.removeChild(ov)}};
     if(onReady) onReady(api,ov); return api;
@@ -2781,11 +2830,11 @@ $('pf-wa').addEventListener('click',pfReveal);$('pf-wa').addEventListener('keydo
   function fillSum(){
     var a=$('from-t').value.trim()||'-', b=$('to-t').value.trim()||'-', h;
     if(cur&&!cur.contact) h='<b>'+esc(a)+' &rarr; '+esc(b)+'</b><span>Tarif flat '+rp(cur.amt)+'. Harga pasti, tidak berubah di jalan.</span>';
-    else h='<b>'+esc(a)+' &rarr; '+esc(b)+'</b><span>Tarif dikonfirmasi admin sebelum pengemudi berangkat.</span>';
+    else h='<b>'+esc(a)+' &rarr; '+esc(b)+'</b><span>Tarif dikonfirmasi admin sebelum jalan.</span>';
     $('dp-sum').innerHTML=h;
   }
   var moreFocus=null, dpFx=null;
-  function openMore(){ if(guestOn&&!user){ pendingNext=openMore; showAuthOverlay(true); return } var m=$('f-more'); if(!m.hidden) return; fillSum(); whenRule(); moreFocus=document.activeElement; m.hidden=false; document.body.style.overflow='hidden'; if(dpFx) dpFx.stop(); var cd=$('dp-card'); dpFx=CgF(cd,{period:6500,fire:true}); setTimeout(function(){ if(dpFx) dpFx.burst(18,cd.clientWidth/2,0,170) },250); setTimeout(function(){ var f=$('det-from'); if(f) f.focus() },80) }
+  function openMore(){ if(guestOn&&!user){ pendingNext=openMore; showAuthOverlay(true); return } var m=$('f-more'); if(!m.hidden) return; fillSum(); whenRule(); moreFocus=document.activeElement; m.hidden=false; document.body.style.overflow='hidden'; if(dpFx) dpFx.stop(); var cd=$('dp-card'); dpFx=uiNew()?null:CgF(cd,{period:6500,fire:true}); setTimeout(function(){ if(dpFx) dpFx.burst(18,cd.clientWidth/2,0,170) },250); setTimeout(function(){ var f=$('det-from'); if(f) f.focus() },80) }
   function closeMore(){ var m=$('f-more'); if(!m.hidden){ if(dpFx){ dpFx.stop(); dpFx=null } m.hidden=true; document.body.style.overflow=''; if(moreFocus&&moreFocus.focus) try{ moreFocus.focus() }catch(e){} } $('rh-hint').textContent='' }
   $('dp-x').addEventListener('click',closeMore);
   $('f-more').addEventListener('click',function(e){ if(e.target===this) closeMore() });
@@ -2864,6 +2913,35 @@ $('pf-wa').addEventListener('click',pfReveal);$('pf-wa').addEventListener('keydo
   /* ===== pop-up tawaran jemput ===== */
   var offerPop=null, offerId=null, offerTimer=null;
   function closeOffer(){ if(offerTimer){clearInterval(offerTimer);offerTimer=null} if(offerPop){offerPop.close();offerPop=null} offerId=null }
+  /* MM-3: Tawaran Driver sebagai lembar bawah ringkas (satu kartu, dua tombol sejajar) */
+  function offerHtmlNew(o){
+    var est='-', cap='Estimasi jemput';
+    if(o.etaAt){
+      var d=new Date(o.etaAt), mins=Math.round((d.getTime()-Date.now())/60000);
+      if(o.pickup){ cap='Jadwal jemput'; est=esc(d.toLocaleString('id-ID',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).replace(':','.')) }
+      else est=fmtClock(d)+(mins>0?' \u00b7 \u00b1'+mins+' mnt lagi':'');
+    } else if(o.eta) est=esc(o.eta);
+    var pay=o.pref==='noncash'?'Non-tunai \u00b7 QRIS, bank, atau e-wallet':(o.pref==='cash'?'Pembayaran Tunai':'');
+    var wal='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7V6a2 2 0 0 1 2-2h10"/><circle cx="16" cy="13.5" r="1.2"/></svg>';
+    return '<div class="of-grip" id="of-grip" role="button" tabindex="0" aria-label="Ringkas atau perluas tawaran" aria-expanded="true"></div>'
+      +'<span class="of-tag">Tawaran baru</span><h2>Tawaran Driver</h2>'
+      +'<div class="of2-card"><div class="of2-top"><div><small>'+cap+'</small><b>'+est+'</b></div><div class="of2-r"><small>Tarif</small><b class="of2-amt">'+(o.amt!=null?rp(o.amt):'-')+'</b></div></div>'
+      +'<div class="of2-row"><span>Jemput</span><b>'+esc(o.pa)+'</b></div><div class="of2-row"><span>Tujuan</span><b>'+esc(o.pb)+'</b></div>'
+      +(pay?'<div class="of2-pay">'+wal+'<span>'+pay+'</span></div>':'')+'</div>'
+      +'<div class="of-cd" id="of-cd"></div>'
+      +'<div class="of2-act"><button type="button" class="btn ghost" id="of-no">Tolak</button><button type="button" class="btn" id="of-yes">Terima</button></div>'
+      +'<p class="of-note">Tidak dijawab sampai waktunya habis, tawaran dibatalkan otomatis.</p><p class="pmsg" id="of-msg" role="alert"></p>';
+  }
+  function offerGrip(ov){
+    var g=ov.querySelector('#of-grip'), sh=ov.querySelector('.sheet'); if(!g||!sh) return;
+    var y0=0, drag=false, moved=0;
+    function set(min){ sh.classList.toggle('min',min); g.setAttribute('aria-expanded',String(!min)) }
+    g.addEventListener('pointerdown',function(e){ drag=true; y0=e.clientY; moved=0; try{ g.setPointerCapture(e.pointerId) }catch(x){} });
+    g.addEventListener('pointermove',function(e){ if(drag) moved=Math.max(moved,Math.abs(e.clientY-y0)) });
+    function end(e){ if(!drag) return; drag=false; var dy=e.clientY-y0; if(moved<6) set(!sh.classList.contains('min')); else if(dy>40) set(true); else if(dy<-40) set(false) }
+    g.addEventListener('pointerup',end); g.addEventListener('pointercancel',function(){ drag=false });
+    g.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); set(!sh.classList.contains('min')) } else if(e.key==='ArrowDown'){ e.preventDefault(); set(true) } else if(e.key==='ArrowUp'){ e.preventDefault(); set(false) } });
+  }
   function showOffer(b){
     var o=fromRow(b); if(offerPop&&offerId===o.id) return; closeOffer(); offerId=o.id;
     var when='';
@@ -2873,7 +2951,7 @@ $('pf-wa').addEventListener('click',pfReveal);$('pf-wa').addEventListener('keydo
         :'<span class="of-s">Perkiraan jemput</span><span class="of-t">'+fmtClock(d)+'</span>'+(mins>0?'<span class="of-s">sekitar '+mins+' menit lagi</span>':'');
     } else if(o.eta){ when='<span class="of-s">Perkiraan jemput</span><span class="of-t of-sm">'+esc(o.eta)+'</span>' }
     var how=o.pref==='noncash'?'Non-tunai. Setelah kamu setuju, pilih QRIS, transfer bank, atau e-wallet.':(o.pref==='cash'?'Tunai ke pengemudi saat perjalanan selesai.':'');
-    offerPop=popup('<span class="of-tag">Tawaran baru</span><h2>Tawaran Driver</h2>'
+    offerPop=popup(uiNew()?offerHtmlNew(o):'<span class="of-tag">Tawaran baru</span><h2>Tawaran Driver</h2>'
       +(when?'<div class="of-eta">'+when+'</div>':'')
       +'<div class="of-card">'+kv('Jemput',esc(o.pa))+kv('Tujuan',esc(o.pb))+kv('Tarif','<b>'+(o.amt!=null?rp(o.amt):'-')+'</b>')+'</div>'
       +'<p class="hint">'+how+'</p><div class="of-cd" id="of-cd"></div>'
@@ -2890,6 +2968,7 @@ $('pf-wa').addEventListener('click',pfReveal);$('pf-wa').addEventListener('keydo
             monitor();
           },function(){ y.disabled=n.disabled=false; ov.querySelector('#of-msg').textContent='Tidak bisa terhubung. Coba lagi.' });
         }
+        offerGrip(ov);
         ov.querySelector('#of-yes').addEventListener('click',function(){ answer(true) });
         ov.querySelector('#of-no').addEventListener('click',function(){ answer(false) });
         var cd=ov.querySelector('#of-cd');
