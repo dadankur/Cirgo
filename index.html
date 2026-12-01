@@ -67,6 +67,34 @@
 :root[data-ui="baru"][data-theme] #pk #pk-go:disabled{background:var(--ui-dis);color:#fff;opacity:1;cursor:not-allowed}
 :root[data-ui="baru"][data-theme] #pk-l li.mb.mbwait,:root[data-ui="baru"][data-theme] #dst-l li.mb.mbwait{color:var(--muted)}
 
+/* MM-3 Perjalanan: detail pesanan sebagai lembar bawah, ringkasan, isian, dan panel pelacakan */
+:root[data-ui="baru"][data-theme] #f-more .pk-grip{display:block;height:26px;margin:-2px 0 2px;touch-action:none;cursor:grab}
+:root[data-ui="baru"][data-theme] #f-more .pk-grip::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:8px auto 0}
+:root[data-ui="baru"][data-theme] #f-more .dpm-head{touch-action:none}
+:root[data-ui="baru"][data-theme] #f-more:not([hidden]){place-items:end center;padding:0;background:rgba(15,27,51,.45)}
+:root[data-ui="baru"][data-theme] #f-more .dpm-card{max-width:520px;border-radius:28px 28px 0 0}
+:root[data-ui="baru"][data-theme] #f-more .dpm-box{border-radius:28px 28px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom,0px));max-height:92vh;max-height:92dvh;box-shadow:0 -10px 34px rgba(15,27,51,.2)}
+:root[data-ui="baru"][data-theme] #f-more .dpm-head h2{font:700 22px/1.2 var(--f-title);letter-spacing:-.3px}
+:root[data-ui="baru"][data-theme] #f-more .dpm-x{width:44px;height:44px;border:0;background:var(--ui-seg);font-size:26px}
+:root[data-ui="baru"][data-theme] .dpm-sum{background:var(--ui-btn-bg);color:var(--ui-btn-fg);border:0;border-radius:18px;padding:14px 16px;gap:4px;margin:0 0 16px}
+:root[data-ui="baru"][data-theme] .dpm-sum b{font:700 17px/1.3 var(--f-title);letter-spacing:-.2px}
+:root[data-ui="baru"][data-theme] .dpm-sum span{color:inherit;opacity:.82}
+:root[data-ui="baru"][data-theme] #f-more fieldset{border:0;padding:0;margin:0 0 14px}
+:root[data-ui="baru"][data-theme] #f-more legend{padding:0;margin:0 0 8px;font:600 12px var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+:root[data-ui="baru"][data-theme] #f-more .field input,:root[data-ui="baru"][data-theme] #f-more .field select{height:56px;padding:0 16px;border:1px solid var(--line);border-radius:16px;background:var(--ui-soft);font-size:16px}
+:root[data-ui="baru"][data-theme] .seg{padding:3px;gap:0;border:0;border-radius:14px;background:var(--ui-seg)}
+:root[data-ui="baru"][data-theme] .seg button{min-height:40px;border:0;border-radius:11px;background:transparent;color:var(--muted);font-weight:500}
+:root[data-ui="baru"][data-theme] .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(15,27,51,.14)}
+:root[data-ui="baru"][data-theme] #p-orders h1{font:700 28px/34px var(--f-title);letter-spacing:-.4px}
+:root[data-ui="baru"][data-theme] #p-orders .hs{font:600 12px var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+:root[data-ui="baru"][data-theme] .panel{border:0;border-radius:24px;padding:20px;gap:14px;box-shadow:0 1px 2px rgba(15,27,51,.06),0 8px 24px rgba(15,27,51,.06)}
+:root[data-ui="baru"][data-theme] .panel h2,:root[data-ui="baru"][data-theme] #tk-title{font:700 24px/1.2 var(--f-title);letter-spacing:-.3px}
+:root[data-ui="baru"][data-theme] #tk-status.status{border-radius:14px;text-align:left;padding:12px 14px}
+:root[data-ui="baru"][data-theme] .back{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);font:500 14px var(--f-body)}
+:root[data-ui="baru"][data-theme] .steps{gap:6px}:root[data-ui="baru"][data-theme] .steps i{height:4px}
+:root[data-ui="baru"][data-theme] .paybox{border:0;border-radius:20px;background:var(--ui-soft)}
+:root[data-ui="baru"][data-theme] .pb-h{font:700 17px var(--f-title)}
+
 /* MM-2h: layar peta (tombol Pesan), geser dialog jemput, huruf judul */
 :root[data-ui="baru"]{--f-title:'Bricolage Grotesque','Jost',system-ui,sans-serif}
 .pk-grip{display:none}
@@ -78,7 +106,7 @@
 :root[data-ui="baru"][data-theme] #pk .pk-chips .pk-link{flex:1 1 auto;justify-content:center;margin:0;padding:0 10px;height:42px;font-size:14px;white-space:nowrap}
 :root[data-ui="baru"][data-theme] #pk .pk-chips .pk-link[hidden]{display:none}
 #lp{display:none}
-:root[data-ui="baru"] #lp:not([hidden]){display:block;position:fixed;left:0;right:0;top:0;bottom:var(--lp-nav,76px);z-index:15;background:var(--ui-soft);overflow:hidden}
+:root[data-ui="baru"] #lp:not([hidden]){display:block;position:fixed;left:0;right:0;top:var(--lp-top,0px);bottom:var(--lp-nav,76px);z-index:15;background:var(--ui-soft);overflow:hidden}
 :root[data-ui="baru"] #p-home.lp-on > :not(#f):not(.dpm){display:none!important}
 :root[data-ui="baru"] #p-home.lp-on #f > :not(.dpm){display:none!important}
 :root[data-ui="baru"] #p-home.lp-on{padding:0}
@@ -86,7 +114,7 @@
 .lp-note{position:absolute;left:0;right:0;top:42%;text-align:center;color:var(--muted);font-size:14px;padding:0 40px}
 .lp-top{position:absolute;z-index:2;left:14px;right:14px;top:calc(12px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;align-items:center;pointer-events:none}
 .lp-greet{pointer-events:auto;background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:999px;font:600 15px var(--f-body);box-shadow:0 2px 10px rgba(15,27,51,.16)}
-.lp-loc{pointer-events:auto;width:46px;height:46px;border:0;border-radius:50%;background:var(--surface);color:var(--ink);box-shadow:0 2px 10px rgba(15,27,51,.16);display:grid;place-items:center;cursor:pointer}
+.lp-loc{margin-top:44px;pointer-events:auto;width:46px;height:46px;border:0;border-radius:50%;background:var(--surface);color:var(--ink);box-shadow:0 2px 10px rgba(15,27,51,.16);display:grid;place-items:center;cursor:pointer}
 .lp-loc::before{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%273.2%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%277.5%27%2F%3E%3Cpath%20d%3D%27M12%202v3M12%2019v3M2%2012h3M19%2012h3%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%273.2%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%277.5%27%2F%3E%3Cpath%20d%3D%27M12%202v3M12%2019v3M2%2012h3M19%2012h3%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;background:currentColor;width:22px;height:22px;content:"";display:block}
 .lp-sheet{position:absolute;left:0;right:0;bottom:0;margin-inline:auto;width:min(520px,100%);background:var(--surface);border-radius:28px 28px 0 0;box-shadow:0 -10px 34px rgba(15,27,51,.18);display:flex;flex-direction:column;z-index:3;transition:transform .28s cubic-bezier(.22,.7,.2,1);will-change:transform}
 .lp-grip{flex:none;padding:10px 20px 8px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -774,6 +802,7 @@ button.rh-go{border:0;width:100%;cursor:pointer;text-align:left}
       </section>
       <div class="homeform dpm" id="f-more" hidden role="dialog" aria-modal="true" aria-labelledby="dp-t">
 <div class="dpm-card" id="dp-card"><div class="dpm-box">
+<div class="pk-grip" aria-hidden="true"></div>
 <div class="dpm-head"><h2 id="dp-t">Detail pesanan</h2><button type="button" class="dpm-x" id="dp-x" aria-label="Tutup">&times;</button></div>
 <div class="dpm-sum" id="dp-sum"></div>
 <fieldset>
@@ -2559,6 +2588,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
     else if(D) LP.map.easeTo({center:[D.lng,D.lat],zoom:15,duration:500});
     else if(A&&fly) LP.map.easeTo({center:[A.lng,A.lat],zoom:15.5,duration:500});
   }
+  function lpOffsets(){ var hd=document.querySelector('header.top'), lp=$('lp'); lp.style.setProperty('--lp-top',(hd?Math.max(0,Math.round(hd.getBoundingClientRect().bottom)):0)+'px'); lp.style.setProperty('--lp-nav',(document.querySelector('.nav').offsetHeight||76)+'px') }
   function lpNote(t){ $('lp-note').textContent=t; $('lp-note').hidden=false }
   function lpMapInit(){
     if(LP.map){ try{ LP.map.resize() }catch(e){} lpMapUpdate(true); return }
@@ -2569,8 +2599,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
       mpLib(function(){
         try{
           mapboxgl.accessToken=tok; mapLog('load_ok');
-          LP.map=new mapboxgl.Map({container:'lp-map',accessToken:tok,style:'mapbox://styles/mapbox/streets-v12',center:[108.5575,-6.7320],zoom:13,dragRotate:false,pitchWithRotate:false,logoPosition:'top-left',padding:{top:60,left:20,right:20,bottom:LP.vis}});
+          LP.map=new mapboxgl.Map({container:'lp-map',accessToken:tok,style:'mapbox://styles/mapbox/streets-v12',center:[108.5575,-6.7320],zoom:13,dragRotate:false,pitchWithRotate:false,logoPosition:'top-left',attributionControl:false,padding:{top:60,left:20,right:20,bottom:LP.vis}});
           try{ LP.map.touchZoomRotate.disableRotation() }catch(e){}
+          try{ LP.map.addControl(new mapboxgl.AttributionControl({compact:true}),'top-right') }catch(e){}
           LP.map.on('load',function(){
             LP.map.resize();
             try{ LP.map.addSource('lp-line',{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:[]}}}); LP.map.addLayer({id:'lp-line',type:'line',source:'lp-line',paint:{'line-color':'#14284B','line-width':3,'line-dasharray':[2,2]}}) }catch(e){}
@@ -2600,7 +2631,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
     ['order','orders','tarif','wa','profil'].forEach(function(p){ var e=$('p-'+p); if(e) e.hidden=true });
     var body=$('lp-body'), sf=$('s-form'); if(sf.parentNode!==body) body.insertBefore(sf,$('lp-more'));
     var dt=$('dst-t'); if(!LP.ph) LP.ph=dt.getAttribute('placeholder')||''; dt.setAttribute('placeholder','Cari tujuan');
-    lp.style.setProperty('--lp-nav',(document.querySelector('.nav').offsetHeight||76)+'px');
+    lpOffsets();
     document.querySelectorAll('.nav button').forEach(function(b){ if(b.classList.contains('plus')) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current') });
     document.body.style.overflow='hidden'; window.scrollTo(0,0);
     $('lp-greet').textContent=greet(); lpPickSync(); lpSnap(LP.snap||'mid',true); lpMapInit(); lpLocate(false);
@@ -2630,7 +2661,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
   $('lp-sched').addEventListener('click',function(){ $('c-sched').click() });
   document.querySelectorAll('[data-lpm]').forEach(function(b){ b.addEventListener('click',function(){ var c=document.querySelector('.svc-card[data-m="'+b.getAttribute('data-lpm')+'"]'); if(c) c.click() }) });
   $('dst-t').addEventListener('focus',function(){ if(LP.open&&LP.snap!=='full') lpSnap('full') });
-  window.addEventListener('resize',function(){ if(LP.open) lpSnap(LP.snap,true) });
+  window.addEventListener('resize',function(){ if(LP.open){ lpOffsets(); lpSnap(LP.snap,true); try{ LP.map.resize() }catch(e){} } });
   setInterval(function(){ if(LP.open){ lpPickSync(); lpMapUpdate(false) } },700);
   /* geser dialog "Dijemput di mana?": ke bawah menutup, ke atas membuka penuh */
   (function(){
@@ -2646,6 +2677,22 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
       if(dy<-50||v<-.5){ pkEl.classList.add('pkfull'); box.style.transform='' }
       else if(dy>110||v>.6){ if(full&&dy<260&&v<1.1){ pkEl.classList.remove('pkfull'); box.style.transform='' } else { box.style.transform=''; pkClose() } }
       else box.style.transform='';
+      setTimeout(function(){ box.style.transition='' },260);
+    }
+    box.addEventListener('pointerup',end); box.addEventListener('pointercancel',end);
+  })();
+  /* MM-3: geser ke bawah menutup lembar detail pesanan */
+  (function(){
+    var box=$('f-more').querySelector('.dpm-box'), y0=0, t0=0, drag=false, dy=0;
+    box.addEventListener('pointerdown',function(e){
+      if(e.target.closest('.dpm-x')||!e.target.closest('.pk-grip,.dpm-head')) return;
+      drag=true; y0=e.clientY; t0=Date.now(); dy=0; box.style.transition='none'; try{ box.setPointerCapture(e.pointerId) }catch(x){}
+    });
+    box.addEventListener('pointermove',function(e){ if(!drag) return; dy=e.clientY-y0; box.style.transform='translateY('+(dy>0?dy:dy*.2)+'px)' });
+    function end(){
+      if(!drag) return; drag=false; box.style.transition='transform .22s cubic-bezier(.22,.7,.2,1)';
+      var v=dy/Math.max(1,Date.now()-t0); box.style.transform='';
+      if(dy>110||v>.6) closeMore();
       setTimeout(function(){ box.style.transition='' },260);
     }
     box.addEventListener('pointerup',end); box.addEventListener('pointercancel',end);
