@@ -5,6 +5,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://api.mapbox.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap">
 <meta name="theme-color" content="#F3F6FB"><script>try{var t=localStorage.getItem("cirgo_theme");if(t!=="light"&&t!=="ivory"&&t!=="dark")t="light";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}</script><script>try{var u=/[?&]ui=(baru|lama)/.exec(location.search);if(u){if(u[1]==="baru")localStorage.setItem("cirgo_ui","baru");else localStorage.removeItem("cirgo_ui")}if(localStorage.getItem("cirgo_ui")==="baru"||/CirgoApp/.test(navigator.userAgent))document.documentElement.setAttribute("data-ui","baru")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -45,10 +46,9 @@
 :root[data-ui="baru"][data-theme] #pk:not([hidden]){place-items:end center;padding:0;background:rgba(15,27,51,.45)}
 :root[data-ui="baru"][data-theme] #pk .dpm-card{max-width:520px;border-radius:28px 28px 0 0}
 :root[data-ui="baru"][data-theme] #pk .dpm-box{border-radius:28px 28px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom,0px));max-height:92vh;max-height:92dvh;box-shadow:0 -10px 34px rgba(15,27,51,.2)}
-:root[data-ui="baru"][data-theme] #pk .dpm-box::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 16px}
 @media (prefers-reduced-motion:no-preference){:root[data-ui="baru"][data-theme] #pk:not([hidden]) .dpm-box{animation:pkup .28s cubic-bezier(.22,.7,.2,1)}@keyframes pkup{from{transform:translateY(36px);opacity:.4}to{transform:none;opacity:1}}}
 :root[data-ui="baru"][data-theme] #pk .dpm-head{margin-bottom:16px}
-:root[data-ui="baru"][data-theme] #pk .dpm-head h2{font:700 22px/1.2 var(--f-display);letter-spacing:-.3px}
+:root[data-ui="baru"][data-theme] #pk .dpm-head h2{font:700 22px/1.2 var(--f-title);letter-spacing:-.3px}
 :root[data-ui="baru"][data-theme] #pk .dpm-x{width:44px;height:44px;border:0;background:var(--ui-seg);font-size:26px}
 :root[data-ui="baru"][data-theme] #pk #pk-dest{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;margin:0 0 14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 :root[data-ui="baru"][data-theme] #pk #pk-dest::before{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2021s7-6.2%207-11.5A7%207%200%200%200%205%209.5C5%2014.8%2012%2021%2012%2021z%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%279.5%27%20r%3D%272.5%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2021s7-6.2%207-11.5A7%207%200%200%200%205%209.5C5%2014.8%2012%2021%2012%2021z%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%279.5%27%20r%3D%272.5%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;background:currentColor;width:26px;height:26px;content:"";display:block;grid-row:1/3;color:var(--ink)}
@@ -67,13 +67,57 @@
 :root[data-ui="baru"][data-theme] #pk #pk-go:disabled{background:var(--ui-dis);color:#fff;opacity:1;cursor:not-allowed}
 :root[data-ui="baru"][data-theme] #pk-l li.mb.mbwait,:root[data-ui="baru"][data-theme] #dst-l li.mb.mbwait{color:var(--muted)}
 
+/* MM-2h: layar peta (tombol Pesan), geser dialog jemput, huruf judul */
+:root[data-ui="baru"]{--f-title:'Bricolage Grotesque','Jost',system-ui,sans-serif}
+.pk-grip{display:none}
+:root[data-ui="baru"][data-theme] #pk .pk-grip{display:block;height:26px;margin:-2px 0 2px;touch-action:none;cursor:grab}
+:root[data-ui="baru"][data-theme] #pk .pk-grip::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:8px auto 0}
+:root[data-ui="baru"][data-theme] #pk .dpm-head{touch-action:none}
+:root[data-ui="baru"][data-theme] #pk.pkfull .dpm-box{max-height:96vh;max-height:96dvh;min-height:80vh;min-height:80dvh}
+:root[data-ui="baru"][data-theme] #pk .pk-chips{display:flex;gap:8px;margin-top:16px}
+:root[data-ui="baru"][data-theme] #pk .pk-chips .pk-link{flex:1 1 auto;justify-content:center;margin:0;padding:0 10px;height:42px;font-size:14px;white-space:nowrap}
+:root[data-ui="baru"][data-theme] #pk .pk-chips .pk-link[hidden]{display:none}
+#lp{display:none}
+:root[data-ui="baru"] #lp:not([hidden]){display:block;position:fixed;left:0;right:0;top:0;bottom:var(--lp-nav,76px);z-index:15;background:var(--ui-soft);overflow:hidden}
+:root[data-ui="baru"] #p-home.lp-on > :not(#f):not(.dpm){display:none!important}
+:root[data-ui="baru"] #p-home.lp-on #f > :not(.dpm){display:none!important}
+:root[data-ui="baru"] #p-home.lp-on{padding:0}
+#lp-map{position:absolute;inset:0}
+.lp-note{position:absolute;left:0;right:0;top:42%;text-align:center;color:var(--muted);font-size:14px;padding:0 40px}
+.lp-top{position:absolute;z-index:2;left:14px;right:14px;top:calc(12px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.lp-greet{pointer-events:auto;background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:999px;font:600 15px var(--f-body);box-shadow:0 2px 10px rgba(15,27,51,.16)}
+.lp-loc{pointer-events:auto;width:46px;height:46px;border:0;border-radius:50%;background:var(--surface);color:var(--ink);box-shadow:0 2px 10px rgba(15,27,51,.16);display:grid;place-items:center;cursor:pointer}
+.lp-loc::before{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%273.2%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%277.5%27%2F%3E%3Cpath%20d%3D%27M12%202v3M12%2019v3M2%2012h3M19%2012h3%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%273.2%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%277.5%27%2F%3E%3Cpath%20d%3D%27M12%202v3M12%2019v3M2%2012h3M19%2012h3%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;background:currentColor;width:22px;height:22px;content:"";display:block}
+.lp-sheet{position:absolute;left:0;right:0;bottom:0;margin-inline:auto;width:min(520px,100%);background:var(--surface);border-radius:28px 28px 0 0;box-shadow:0 -10px 34px rgba(15,27,51,.18);display:flex;flex-direction:column;z-index:3;transition:transform .28s cubic-bezier(.22,.7,.2,1);will-change:transform}
+.lp-grip{flex:none;padding:10px 20px 8px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.lp-grip i{display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.lp-grip b{display:block;font:700 22px/1.2 var(--f-title);letter-spacing:-.3px;color:var(--ink)}
+.lp-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 24px}
+.lp-pick{display:flex;align-items:center;gap:14px;width:100%;height:56px;margin:0 0 10px;padding:0 16px;border:0;border-radius:16px;background:var(--ui-soft);color:var(--ink);font:500 17px var(--f-body);text-align:left;cursor:pointer}
+.lp-pick i{flex:none;width:14px;height:14px;border-radius:50%;border:3px solid var(--ink);box-sizing:border-box}
+.lp-pick.set span{font-weight:600}
+.lp-pick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lp .route-hero{padding:0;border:0;box-shadow:none;background:transparent;border-radius:0;margin:0;overflow:visible}
+#lp .route-hero .watermark,#lp .rh-title,#lp .rh-route small{display:none}
+#lp .rh-route{background:var(--ui-soft);min-height:56px;align-items:center;padding:0 16px}
+#lp .rh-route .s2{padding:10px 0}
+.lp-more{margin-top:6px}
+.lp-sec{margin:18px 2px 8px;font:600 12px var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.lp-chips{display:flex;flex-wrap:wrap;gap:8px}
+.lp-chips button,.lp-link{height:44px;padding:0 16px;border:1px solid var(--ui-chipb);border-radius:22px;background:var(--ui-chip);color:var(--ink);font:500 15px var(--f-body);cursor:pointer}
+.lp-me{width:16px;height:16px;border-radius:50%;background:#2F6FE4;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,111,228,.22)}
+.lp-dest{width:16px;height:16px;border-radius:4px;background:#14284B;border:2px solid #fff;box-shadow:0 1px 6px rgba(15,27,51,.4)}
+.lp-pk{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #14284B;box-shadow:0 1px 6px rgba(15,27,51,.4)}
+:root[data-ui="baru"] .nav .plus[aria-current] .dot{box-shadow:0 0 0 5px rgba(214,163,58,.35),0 6px 18px rgba(0,0,0,.25)}
+@media (prefers-reduced-motion:reduce){.lp-sheet{transition:none}}
+
 /* MM-2b Gerbang: kulit tampilan baru (minimalis). Aktif bila html[data-ui="baru"]; ?ui=baru menyalakan, ?ui=lama mematikan; otomatis di APK. */
 :root[data-ui="baru"]{--ui-btn-bg:#14284B;--ui-btn-fg:#FFFFFF;--ui-arrow:#D6A33A}
 :root[data-ui="baru"][data-theme="dark"]{--ui-btn-bg:#E3B04B;--ui-btn-fg:#14284B;--ui-arrow:#14284B}
-:root[data-ui="baru"][data-theme] .greetrow{padding:6px 2px 14px}:root[data-ui="baru"][data-theme] .greetrow .hi{font-size:14px;color:var(--muted)}:root[data-ui="baru"][data-theme] .greetrow .nm{font:700 28px/34px var(--f-display);letter-spacing:-.4px}
+:root[data-ui="baru"][data-theme] .greetrow{padding:6px 2px 14px}:root[data-ui="baru"][data-theme] .greetrow .hi{font-size:14px;color:var(--muted)}:root[data-ui="baru"][data-theme] .greetrow .nm{font:700 28px/34px var(--f-title);letter-spacing:-.4px}
 :root[data-ui="baru"][data-theme] .route-hero,:root[data-ui="baru"][data-theme] .route-hero.live{background:var(--surface);color:var(--ink);border:0;border-radius:24px;box-shadow:0 1px 2px rgba(15,27,51,.06),0 8px 24px rgba(15,27,51,.06);padding:20px;gap:14px;margin-bottom:12px}
 :root[data-ui="baru"][data-theme] .route-hero .watermark{color:#C79A33;opacity:.2}
-:root[data-ui="baru"][data-theme] .rh-title{font:700 22px/28px var(--f-display);letter-spacing:-.3px;color:var(--ink)}
+:root[data-ui="baru"][data-theme] .rh-title{font:700 22px/28px var(--f-title);letter-spacing:-.3px;color:var(--ink)}
 :root[data-ui="baru"][data-theme] .rh-route{background:var(--ui-soft);border-radius:16px;padding:6px 14px;row-gap:0}
 :root[data-ui="baru"][data-theme] .rh-route .s1,:root[data-ui="baru"][data-theme] .rh-route .s2{color:var(--ink);font-size:16px;line-height:24px;padding:6px 0;border-bottom:0}
 :root[data-ui="baru"][data-theme] .rh-route small{color:var(--muted);font-size:12px;margin-bottom:0}
@@ -84,7 +128,7 @@
 :root[data-ui="baru"][data-theme] .rh-swap{color:var(--ink);border:0;background:var(--surface);box-shadow:0 1px 3px rgba(15,27,51,.18);opacity:1}
 :root[data-ui="baru"][data-theme] .route-hero .price{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 12px;border:0;background:none;border-radius:0;padding:0 2px;margin:0}
 :root[data-ui="baru"][data-theme] .route-hero .price .lbl{font:500 14px var(--f-body);letter-spacing:0;text-transform:none;color:var(--muted)}
-:root[data-ui="baru"][data-theme] .route-hero .price .amt{margin:0;font:700 22px/1.2 var(--f-display);letter-spacing:-.3px;text-align:right;color:var(--ink)}
+:root[data-ui="baru"][data-theme] .route-hero .price .amt{margin:0;font:700 22px/1.2 var(--f-title);letter-spacing:-.3px;text-align:right;color:var(--ink)}
 :root[data-ui="baru"][data-theme] .route-hero .price.empty .amt{font-size:14px;font-weight:500;color:var(--muted)}
 :root[data-ui="baru"][data-theme] .route-hero .price .note{grid-column:1/-1;margin:2px 0 0;font-size:12.5px}
 :root[data-ui="baru"][data-theme] .route-hero .price.contact{background:var(--warn-bg);padding:10px 12px;border-radius:14px}
@@ -764,6 +808,7 @@ button.rh-go{border:0;width:100%;cursor:pointer;text-align:left}
       </div>
       <div class="dpm" id="pk" hidden role="dialog" aria-modal="true" aria-labelledby="pk-h">
         <div class="dpm-card"><div class="dpm-box">
+          <div class="pk-grip" aria-hidden="true"></div>
           <div class="dpm-head"><h2 id="pk-h">Dijemput di mana?</h2><button type="button" class="dpm-x" id="pk-x" aria-label="Tutup">&times;</button></div>
           <div class="dpm-sum" id="pk-dest"></div>
           <button type="button" class="btn" id="pk-gps">Gunakan lokasi saya</button>
@@ -771,8 +816,8 @@ button.rh-go{border:0;width:100%;cursor:pointer;text-align:left}
           <p class="pk-wa" id="pk-wa-p" hidden><a id="wa-pk" href="#" target="_blank" rel="noopener">Chat admin lewat WhatsApp</a></p>
           <div class="pk-near" id="pk-near"></div>
           <div class="field"><label for="pk-q" class="pk-or" style="margin:14px 0 0">Atau cari titik jemput</label><div class="pk-cb"><input id="pk-q" type="text" placeholder="Nama tempat atau gang" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="pk-l" aria-autocomplete="list"><ul class="cbl" id="pk-l" role="listbox" hidden></ul></div></div>
-          <button type="button" class="pk-link" id="pk-map" hidden>Pilih di peta</button>
-          <button type="button" class="pk-link" id="pk-kel-link">Pilih kelurahan saja</button>
+          <div class="pk-chips"><button type="button" class="pk-link" id="pk-map" hidden>Pilih di peta</button>
+          <button type="button" class="pk-link" id="pk-kel-link">Pilih kelurahan saja</button></div>
           <div class="field" id="pk-kel-f" style="display:none"><label for="pk-kel-sel" class="pk-or" style="margin:0">Pilih kelurahan</label><select id="pk-kel-sel"><option value="">Pilih kelurahan</option></select></div>
           <div class="pk-pick" id="pk-pick" hidden></div>
           <div id="pk-price"></div>
@@ -991,6 +1036,23 @@ button.rh-go{border:0;width:100%;cursor:pointer;text-align:left}
       <button type="button" class="btn ghost" id="logout" style="margin-top:14px">Keluar</button>
     </div>
 
+    <section id="lp" hidden aria-label="Pesan perjalanan">
+      <div id="lp-map" aria-hidden="true"></div>
+      <p class="lp-note" id="lp-note" hidden>Peta tampil setelah masuk. Pilih tujuan dari daftar di bawah.</p>
+      <div class="lp-top"><span class="lp-greet" id="lp-greet">Selamat pagi</span><button type="button" class="lp-loc" id="lp-loc" aria-label="Ke lokasi saya"></button></div>
+      <div class="lp-sheet" id="lp-sheet">
+        <div class="lp-grip" id="lp-grip" role="button" tabindex="0" aria-label="Geser panel ke atas atau ke bawah" aria-expanded="false"><i></i><b>Mau ke mana?</b></div>
+        <div class="lp-body" id="lp-body">
+          <button type="button" class="lp-pick" id="lp-pick"><i></i><span id="lp-pick-t">Lokasi jemput saya</span></button>
+          <div class="lp-more" id="lp-more">
+            <p class="lp-sec">Layanan</p>
+            <div class="lp-chips"><button type="button" data-lpm="z1">Zona 1</button><button type="button" data-lpm="z2">Zona 2</button><button type="button" data-lpm="z3">Zona 3</button><button type="button" data-lpm="nego">Nego</button></div>
+            <p class="lp-sec">Lainnya</p>
+            <div class="lp-chips"><button type="button" id="lp-sched">Jadwalkan jemput</button><button type="button" data-go="wa">Tanya admin</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
     <nav class="nav" aria-label="Menu utama">
       <button type="button" data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Beranda</span></button>
       <button type="button" data-go="orders" id="nav-orders"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><i class="badge" id="nav-badge" hidden></i><span>Pesanan</span></button>
@@ -1175,6 +1237,8 @@ button.rh-go{border:0;width:100%;cursor:pointer;text-align:left}
   var panes=['home','order','orders','tarif','wa','profil'];
   function go(name){
     if(guestOn&&!user){ if(name==='orders'||name==='tarif'){ pendingNext=function(){ go(name) }; showAuthOverlay(); return } hideAuthOverlay() }
+    if(uiNew()&&name==='order'){ openLP(); return }
+    if(LP&&LP.open) closeLP();
     var toForm=(name==='order'); if(toForm) name='home';
     panes.forEach(function(p){ $('p-'+p).hidden = p!==name });
     var nm0=(name==='wa')?'profil':name;
@@ -1805,7 +1869,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
       }
     }catch(e){}
   }
-  function pkClose(){ pkStopW(); pkEl.hidden=true; document.body.style.overflow=''; $('pk-l').hidden=true; if(pkFocus&&pkFocus.focus) try{ pkFocus.focus() }catch(e){} }
+  function pkClose(){ pkEl.classList.remove('pkfull'); pkStopW(); pkEl.hidden=true; document.body.style.overflow=''; $('pk-l').hidden=true; if(pkFocus&&pkFocus.focus) try{ pkFocus.focus() }catch(e){} }
   var pkBlocked='';
   function pkSetArea(id){
     pkBlocked='';
@@ -2454,6 +2518,138 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
   });
 
   /* mulai: pulihkan sesi bila ada */
+  /* ---------- MM-2h: layar peta (tombol Pesan di tengah navigasi) ----------
+     Formulir "Mau ke mana?" dipindahkan ke lembar bawah, jadi semua tombol dan logikanya sama dengan beranda.
+     Lembar punya tiga posisi (mengintip, tengah, penuh); geser ke atas membuka detail, ke bawah menutup sebagian. */
+  var LP={open:false,snap:'mid',vis:0,cur:null,map:null,me:null,sig:'',mk:{},ph:''};
+  function uiNew(){ return document.documentElement.getAttribute('data-ui')==='baru' }
+  function lpMetrics(){ var nav=document.querySelector('.nav').offsetHeight||72, avail=window.innerHeight-nav; return {nav:nav,full:Math.round(avail*.9),peek:132} }
+  function lpMid(){ var m=lpMetrics(), need=$('lp-grip').offsetHeight+$('lp-pick').offsetHeight+10+$('s-form').offsetHeight+34; return Math.round(Math.min(Math.max(need,250),m.full-70)) }
+  function lpSnap(name,instant){
+    var m=lpMetrics(), h=name==='peek'?m.peek:name==='full'?m.full:lpMid(), sh=$('lp-sheet');
+    LP.snap=name; LP.vis=h; sh.style.height=m.full+'px';
+    if(instant) sh.style.transition='none';
+    sh.style.transform='translateY('+(m.full-h)+'px)';
+    if(instant){ void sh.offsetWidth; sh.style.transition='' }
+    $('lp-grip').setAttribute('aria-expanded',String(name==='full'));
+    if(LP.map) try{ LP.map.easeTo({padding:{top:60,left:20,right:20,bottom:h},duration:240}) }catch(e){}
+  }
+  function lpPickSync(){
+    var t='Lokasi jemput saya', set=!!(gps||ptSel||from.value);
+    if(gps) t='Lokasi Anda'+(from.value&&from.value!==OTHER&&nm(from.value)?' \u00b7 '+nm(from.value):'');
+    else if(ptSel) t=ptSel.name+(nm(String(ptSel.area))?' \u00b7 '+nm(String(ptSel.area)):'');
+    else if(from.value===OTHER) t='Lokasi lain';
+    else if(from.value&&nm(from.value)) t='Kelurahan '+nm(from.value);
+    $('lp-pick').classList.toggle('set',set); $('lp-pick-t').textContent=t;
+  }
+  function lpMarker(key,cls){ if(LP.mk[key]) return LP.mk[key]; var el=document.createElement('div'); el.className=cls; LP.mk[key]=new mapboxgl.Marker({element:el,anchor:'center'}).setLngLat([108.5575,-6.732]); return LP.mk[key] }
+  function lpMapUpdate(fly){
+    if(!LP.map||!window.mapboxgl) return;
+    var P=gps?{lat:gps.lat,lng:gps.lng}:(ptSel&&ptSel.lat!=null?{lat:+ptSel.lat,lng:+ptSel.lng}:null);
+    var D=dstGeo||(dstSel&&dstSel.lat!=null?{lat:+dstSel.lat,lng:+dstSel.lng}:null);
+    var sig=(P?P.lat+','+P.lng:'-')+'|'+(D?D.lat+','+D.lng:'-')+'|'+(LP.me?LP.me.lat+','+LP.me.lng:'-');
+    if(sig===LP.sig&&!fly) return; LP.sig=sig;
+    if(LP.me&&!P) lpMarker('me','lp-me').setLngLat([LP.me.lng,LP.me.lat]).addTo(LP.map); else if(LP.mk.me) LP.mk.me.remove();
+    if(P) lpMarker('p','lp-pk').setLngLat([P.lng,P.lat]).addTo(LP.map); else if(LP.mk.p) LP.mk.p.remove();
+    if(D) lpMarker('d','lp-dest').setLngLat([D.lng,D.lat]).addTo(LP.map); else if(LP.mk.d) LP.mk.d.remove();
+    var src=LP.map.getSource&&LP.map.getSource('lp-line');
+    if(src) src.setData({type:'Feature',geometry:{type:'LineString',coordinates:(P&&D)?[[P.lng,P.lat],[D.lng,D.lat]]:[]}});
+    var A=P||LP.me;
+    if(A&&D) LP.map.fitBounds([[Math.min(A.lng,D.lng),Math.min(A.lat,D.lat)],[Math.max(A.lng,D.lng),Math.max(A.lat,D.lat)]],{padding:{top:70,left:40,right:40,bottom:LP.vis+30},maxZoom:16,duration:500});
+    else if(D) LP.map.easeTo({center:[D.lng,D.lat],zoom:15,duration:500});
+    else if(A&&fly) LP.map.easeTo({center:[A.lng,A.lat],zoom:15.5,duration:500});
+  }
+  function lpNote(t){ $('lp-note').textContent=t; $('lp-note').hidden=false }
+  function lpMapInit(){
+    if(LP.map){ try{ LP.map.resize() }catch(e){} lpMapUpdate(true); return }
+    mbLoad(function(tok){
+      if(!LP.open) return;
+      if(!tok){ lpNote('Peta tampil setelah masuk. Pilih tujuan dari daftar di bawah.'); return }
+      $('lp-note').hidden=true;
+      mpLib(function(){
+        try{
+          mapboxgl.accessToken=tok; mapLog('load_ok');
+          LP.map=new mapboxgl.Map({container:'lp-map',accessToken:tok,style:'mapbox://styles/mapbox/streets-v12',center:[108.5575,-6.7320],zoom:13,dragRotate:false,pitchWithRotate:false,logoPosition:'top-left',padding:{top:60,left:20,right:20,bottom:LP.vis}});
+          try{ LP.map.touchZoomRotate.disableRotation() }catch(e){}
+          LP.map.on('load',function(){
+            LP.map.resize();
+            try{ LP.map.addSource('lp-line',{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:[]}}}); LP.map.addLayer({id:'lp-line',type:'line',source:'lp-line',paint:{'line-color':'#14284B','line-width':3,'line-dasharray':[2,2]}}) }catch(e){}
+            lpMapUpdate(true); lpLocate(false);
+          });
+          LP.map.on('error',function(ev){ var m=String((ev&&ev.error&&(ev.error.message||ev.error.status))||''); if(/401|403|token|forbidden|unauthori/i.test(m)){ mapLog('load_err',403); lpNote('Peta ditolak Mapbox. Pilih tujuan dari daftar.') } });
+        }catch(e){ LP.map=null; mapLog('load_err',0); lpNote('Peta belum bisa dimuat. Pilih tujuan dari daftar.') }
+      },function(){ mapLog('load_err',0); lpNote('Peta belum bisa dimuat. Pilih tujuan dari daftar.') });
+    });
+  }
+  /* lokasi: hanya bila izin sudah diberikan (atau tombol ditekan); jemput terisi otomatis seperti di dialog jemput */
+  function lpLocate(force){
+    if(!navigator.geolocation||!window.isSecureContext) return;
+    function use(){
+      navigator.geolocation.getCurrentPosition(function(pos){
+        var g={lat:+pos.coords.latitude.toFixed(6),lng:+pos.coords.longitude.toFixed(6),acc:Math.round(pos.coords.accuracy||0)};
+        LP.me=g; lpMapUpdate(true);
+        if(!gps&&!ptSel&&!from.value) pkUseGeo(g);
+      },function(){},{enableHighAccuracy:true,maximumAge:60000,timeout:8000});
+    }
+    if(force){ use(); return }
+    if(navigator.permissions) navigator.permissions.query({name:'geolocation'}).then(function(p){ if(p.state==='granted') use() }).catch(function(){});
+  }
+  function openLP(){
+    var lp=$('lp'); LP.open=true; lp.hidden=false;
+    $('p-home').hidden=false; $('p-home').classList.add('lp-on');
+    ['order','orders','tarif','wa','profil'].forEach(function(p){ var e=$('p-'+p); if(e) e.hidden=true });
+    var body=$('lp-body'), sf=$('s-form'); if(sf.parentNode!==body) body.insertBefore(sf,$('lp-more'));
+    var dt=$('dst-t'); if(!LP.ph) LP.ph=dt.getAttribute('placeholder')||''; dt.setAttribute('placeholder','Cari tujuan');
+    lp.style.setProperty('--lp-nav',(document.querySelector('.nav').offsetHeight||76)+'px');
+    document.querySelectorAll('.nav button').forEach(function(b){ if(b.classList.contains('plus')) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current') });
+    document.body.style.overflow='hidden'; window.scrollTo(0,0);
+    $('lp-greet').textContent=greet(); lpPickSync(); lpSnap(LP.snap||'mid',true); lpMapInit(); lpLocate(false);
+  }
+  function closeLP(){
+    if(!LP.open) return; LP.open=false; $('lp').hidden=true; $('p-home').classList.remove('lp-on'); document.body.style.overflow='';
+    var f=$('f'), sf=$('s-form'); if(sf.parentNode===$('lp-body')) f.insertBefore(sf,$('f-more'));
+    var dt=$('dst-t'); if(LP.ph) dt.setAttribute('placeholder',LP.ph);
+  }
+  (function(){
+    var g=$('lp-grip'), sh=$('lp-sheet'), y0=0, v0=0, t0=0, drag=false, moved=0;
+    g.addEventListener('pointerdown',function(e){ drag=true; y0=e.clientY; v0=LP.vis; t0=Date.now(); moved=0; LP.cur=null; sh.style.transition='none'; try{ g.setPointerCapture(e.pointerId) }catch(x){} });
+    g.addEventListener('pointermove',function(e){ if(!drag) return; var m=lpMetrics(); moved=Math.max(moved,Math.abs(y0-e.clientY)); var v=Math.max(m.peek-36,Math.min(m.full,v0+(y0-e.clientY))); LP.cur=v; sh.style.transform='translateY('+(m.full-v)+'px)' });
+    function end(e){
+      if(!drag) return; drag=false; sh.style.transition='';
+      var m=lpMetrics(), snaps=[['peek',m.peek],['mid',lpMid()],['full',m.full]], dy=y0-e.clientY, vel=dy/Math.max(1,Date.now()-t0), pick;
+      if(moved<6){ pick=LP.snap==='mid'?'full':'mid' }
+      else if(Math.abs(vel)>.4){ var i=0; snaps.forEach(function(s,k){ if(s[0]===LP.snap) i=k }); i=Math.max(0,Math.min(2,i+(vel>0?1:-1))); pick=snaps[i][0] }
+      else { var v=LP.cur!=null?LP.cur:LP.vis; pick=snaps.reduce(function(a,b){ return Math.abs(b[1]-v)<Math.abs(a[1]-v)?b:a })[0] }
+      LP.cur=null; lpSnap(pick);
+    }
+    g.addEventListener('pointerup',end); g.addEventListener('pointercancel',end);
+    g.addEventListener('keydown',function(e){ var o=['peek','mid','full'], i=o.indexOf(LP.snap); if(e.key==='ArrowUp'||e.key==='Enter'||e.key===' '){ e.preventDefault(); lpSnap(o[Math.min(2,i+1)]) } else if(e.key==='ArrowDown'){ e.preventDefault(); lpSnap(o[Math.max(0,i-1)]) } });
+  })();
+  $('lp-pick').addEventListener('click',function(){ if(!to.value){ $('rh-hint').textContent='Pilih tujuan dulu.'; lpSnap('full'); $('dst-t').focus(); return } pkOpen() });
+  $('lp-loc').addEventListener('click',function(){ lpLocate(true) });
+  $('lp-sched').addEventListener('click',function(){ $('c-sched').click() });
+  document.querySelectorAll('[data-lpm]').forEach(function(b){ b.addEventListener('click',function(){ var c=document.querySelector('.svc-card[data-m="'+b.getAttribute('data-lpm')+'"]'); if(c) c.click() }) });
+  $('dst-t').addEventListener('focus',function(){ if(LP.open&&LP.snap!=='full') lpSnap('full') });
+  window.addEventListener('resize',function(){ if(LP.open) lpSnap(LP.snap,true) });
+  setInterval(function(){ if(LP.open){ lpPickSync(); lpMapUpdate(false) } },700);
+  /* geser dialog "Dijemput di mana?": ke bawah menutup, ke atas membuka penuh */
+  (function(){
+    var box=pkEl.querySelector('.dpm-box'), y0=0, t0=0, drag=false, dy=0;
+    box.addEventListener('pointerdown',function(e){
+      if(e.target.closest('.dpm-x')||!e.target.closest('.pk-grip,.dpm-head')) return;
+      drag=true; y0=e.clientY; t0=Date.now(); dy=0; box.style.transition='none'; try{ box.setPointerCapture(e.pointerId) }catch(x){}
+    });
+    box.addEventListener('pointermove',function(e){ if(!drag) return; dy=e.clientY-y0; box.style.transform='translateY('+(dy>0?dy:dy*.3)+'px)' });
+    function end(){
+      if(!drag) return; drag=false; box.style.transition='transform .22s cubic-bezier(.22,.7,.2,1)';
+      var v=dy/Math.max(1,Date.now()-t0), full=pkEl.classList.contains('pkfull');
+      if(dy<-50||v<-.5){ pkEl.classList.add('pkfull'); box.style.transform='' }
+      else if(dy>110||v>.6){ if(full&&dy<260&&v<1.1){ pkEl.classList.remove('pkfull'); box.style.transform='' } else { box.style.transform=''; pkClose() } }
+      else box.style.transform='';
+      setTimeout(function(){ box.style.transition='' },260);
+    }
+    box.addEventListener('pointerup',end); box.addEventListener('pointercancel',end);
+  })();
   sb.auth.getSession().then(function(r){ if(r.data&&r.data.session) loadUser(); else if(G) enterGuest(); else showAuth() },function(){ if(G) enterGuest(); else showAuth() });
 
 /* profil: nomor disamarkan + garis emas berputar */
