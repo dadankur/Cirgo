@@ -1402,19 +1402,41 @@ button.rh-go{border:0;width:100%;cursor:pointer;text-align:left}
     price.innerHTML='<div class="lbl">Tarif</div><div class="amt">Dikonfirmasi admin</div><p class="note">Rute ini di luar tarif otomatis. Kirim pesanan, admin akan menetapkan tarif sebelum pengemudi berangkat.</p><span class="pill warn">Tarif menyusul</span>';
     pkSync();
   }
+  /* MM-7 Rute: jarak jalan dari Mapbox Directions (hanya yang sudah masuk dan kedua titik punya koordinat). Gagal atau tamu: server memakai perkiraan sendiri. */
+  var RT={key:'',km:null,done:false};
+  function rtEnds(){
+    var P=gps?{lat:gps.lat,lng:gps.lng}:(ptSel&&ptSel.lat!=null?{lat:+ptSel.lat,lng:+ptSel.lng}:null);
+    var D=dstGeo||(dstSel&&dstSel.lat!=null?{lat:+dstSel.lat,lng:+dstSel.lng}:null);
+    return (P&&D)?[P,D]:null;
+  }
+  function rtKey(e){ return [e[0].lat,e[0].lng,e[1].lat,e[1].lng].map(function(x){ return (+x).toFixed(5) }).join(',') }
+  function routeKmFor(cb){
+    var e=rtEnds(); if(!e||!MB.token){ RT={key:'',km:null,done:false}; cb(null); return }
+    var key=rtKey(e); if(RT.done&&RT.key===key){ cb(RT.km); return }
+    mbFetch('route','https://api.mapbox.com/directions/v5/mapbox/driving/'+e[0].lng+','+e[0].lat+';'+e[1].lng+','+e[1].lat+'?overview=false&alternatives=false&access_token='+mpEnc(MB.token)).then(function(r){ return r.ok?r.json():null }).then(function(j){
+      var m=j&&j.routes&&j.routes[0]&&j.routes[0].distance, km=(m>0)?Math.round(m/100)/10:null;
+      RT={key:key,km:km,done:true}; cb(km);
+    }).catch(function(){ RT={key:key,km:null,done:true}; cb(null) });
+  }
+  function fareRpc(a,b,km){
+    var args={p_pickup:a,p_dropoff:b}; if(km!=null) args.p_km=km;
+    return sb.rpc('fare_quote',args).then(function(r){ if(r.error&&km!=null) return sb.rpc('fare_quote',{p_pickup:a,p_dropoff:b}); return r });
+  }
   function calc(){
     var a=from.value,b=to.value; cur=null;
     if(!a||!b){resetPrice();return}
     if(a===OTHER||b===OTHER){cur={contact:true,a:a,b:b};showContact();return}
     var seq=++calcSeq; price.className='price empty'; price.innerHTML='<div class="lbl">Tarif</div><div class="amt">Menghitung...</div>';
-    sb.rpc('fare_quote',{p_pickup:+a,p_dropoff:+b}).then(function(r){
+    routeKmFor(function(km){ if(seq!==calcSeq) return;
+    fareRpc(+a,+b,km).then(function(r){
       if(seq!==calcSeq) return;
       var row=r.data&&r.data[0];
       if(r.error||!row){cur=null; price.className='price contact'; price.innerHTML='<div class="lbl">Tarif</div><div class="amt">Belum bisa dihitung</div><p class="note">Coba lagi, atau pesan lewat WhatsApp.</p>'; pkSync(); return}
       if(row.price==null){cur={contact:true,a:a,b:b};showContact();return}
       cur={contact:false,amt:row.price,a:a,b:b}; price.className='price ok';
-      price.innerHTML='<div class="lbl">Tarif flat</div><div class="amt">'+rp(row.price)+'</div><p class="note">'+esc(nm(a))+' ke '+esc(nm(b))+'. Harga pasti, tidak berubah di jalan.</p>'; pkSync();
+      price.innerHTML='<div class="lbl">Tarif flat</div><div class="amt">'+rp(row.price)+'</div><p class="note">'+esc(nm(a))+' ke '+esc(nm(b))+(km!=null?'. Jarak jalan sekitar '+String(km.toFixed(1)).replace('.',',')+' km':'')+'. Harga pasti, tidak berubah di jalan.</p>'; pkSync();
     },function(){ if(seq===calcSeq){cur=null; resetPrice()} });
+    });
   }
   from.addEventListener('change',calc); to.addEventListener('change',calc);
   $('swap').addEventListener('click',function(){
@@ -1675,7 +1697,7 @@ function mpUuid(){try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-
 function mpEnc(s){return encodeURIComponent(s)}
 function mpClean(s){var seen={},out=[];String(s||'').split(',').forEach(function(p){p=p.trim();if(!p||/^\d{5}$/.test(p)||/^indonesia$/i.test(p))return;var k=p.toLowerCase();if(seen[k])return;seen[k]=1;out.push(p)});return out.join(', ')}
 /* MM-2g: pencatat kesehatan peta. Hanya hitungan (tanpa isi pencarian), dikirim berkala oleh mapFlush(); dipakai untuk menilai kapan perlu beralih ke paket berbayar. */
-var MAPSTAT={suggest_ok:0,suggest_err:0,retrieve_ok:0,retrieve_err:0,load_ok:0,load_err:0,token_err:0,last_status:null,last_kind:'',dirty:false};
+var MAPSTAT={suggest_ok:0,suggest_err:0,retrieve_ok:0,retrieve_err:0,route_ok:0,route_err:0,load_ok:0,load_err:0,token_err:0,last_status:null,last_kind:'',dirty:false};
 function mapLog(kind,status){ try{ if(typeof MAPSTAT[kind]==='number'){ MAPSTAT[kind]++; MAPSTAT.dirty=true } if(/_err$/.test(kind)){ MAPSTAT.last_status=(status==null?0:status); MAPSTAT.last_kind=kind } }catch(e){} }
 var MBAB=null;
 function mbFetch(kind,url){
@@ -1846,8 +1868,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
   var MAPFLUSH_OFF=false;
   function mapFlush(){
     if(MAPFLUSH_OFF||!MAPSTAT.dirty||!user) return;
-    var row={channel:CHANNEL,suggest_ok:MAPSTAT.suggest_ok,suggest_err:MAPSTAT.suggest_err,retrieve_ok:MAPSTAT.retrieve_ok,retrieve_err:MAPSTAT.retrieve_err,load_ok:MAPSTAT.load_ok,load_err:MAPSTAT.load_err,token_err:MAPSTAT.token_err,last_status:MAPSTAT.last_status,last_kind:MAPSTAT.last_kind||null};
-    ['suggest_ok','suggest_err','retrieve_ok','retrieve_err','load_ok','load_err','token_err'].forEach(function(k){ MAPSTAT[k]=0 }); MAPSTAT.dirty=false; MAPSTAT.last_status=null; MAPSTAT.last_kind='';
+    var row={channel:CHANNEL,suggest_ok:MAPSTAT.suggest_ok,suggest_err:MAPSTAT.suggest_err,retrieve_ok:MAPSTAT.retrieve_ok,retrieve_err:MAPSTAT.retrieve_err,route_ok:MAPSTAT.route_ok,route_err:MAPSTAT.route_err,load_ok:MAPSTAT.load_ok,load_err:MAPSTAT.load_err,token_err:MAPSTAT.token_err,last_status:MAPSTAT.last_status,last_kind:MAPSTAT.last_kind||null};
+    ['suggest_ok','suggest_err','retrieve_ok','retrieve_err','route_ok','route_err','load_ok','load_err','token_err'].forEach(function(k){ MAPSTAT[k]=0 }); MAPSTAT.dirty=false; MAPSTAT.last_status=null; MAPSTAT.last_kind='';
     try{ sb.from('map_usage').insert(row).then(function(r){ if(r&&r.error) MAPFLUSH_OFF=true },function(){}) }catch(e){ MAPFLUSH_OFF=true }
   }
   setInterval(mapFlush,90000); document.addEventListener('visibilitychange',function(){ if(document.hidden) mapFlush() }); window.addEventListener('pagehide',mapFlush);
@@ -2288,6 +2310,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
   function insertBooking(row){
     var run=function(rw,c){ return sb.from('bookings').insert(rw).select(c).single() };
     return run(row,COLS).then(function(r){
+      if(r.error&&row.distance_km!=null&&(/distance_km/i.test(r.error.message||'')||r.error.code==='42501')){ var r7=Object.assign({},row); delete r7.distance_km; return insertBooking(r7) }
       if(r.error&&row.channel!=null&&/channel/i.test(r.error.message||'')){ var r6=Object.assign({},row); delete r6.channel; return insertBooking(r6) }
       if(r.error&&row.dropoff_lat!=null&&/dropoff_(lat|lng|geo)/i.test(r.error.message||'')){ var r5=Object.assign({},row); delete r5.dropoff_lat; delete r5.dropoff_lng; return insertBooking(r5) }
       if(r.error&&row.service_mode!=null&&/service_mode/i.test(r.error.message||'')){ var r4=Object.assign({},row); delete r4.service_mode; return insertBooking(r4) }
@@ -2541,6 +2564,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
       pickup_at:p?p.toISOString():null,terms_version:TERMS_VERSION,terms_accepted_at:new Date().toISOString()};
     if(payPref==='noncash') row.pay_pref='noncash';
     row.channel=CHANNEL;
+    (function(){ var e=rtEnds(); if(e&&RT.done&&RT.km!=null&&RT.key===rtKey(e)) row.distance_km=RT.km })();
     if(svcMode!=='free') row.service_mode=svcMode;
     if(dstSel&&cur.b!==OTHER&&dstSel.area_id===+cur.b) row.dropoff_point_id=dstSel.id;
     if(!dstSel&&cur.b===OTHER&&dstGeo){ row.dropoff_lat=dstGeo.lat; row.dropoff_lng=dstGeo.lng }
