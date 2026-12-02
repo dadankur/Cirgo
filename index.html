@@ -40,6 +40,17 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 
+.lbl-r{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
+.lbl-r label{margin:0!important}
+.qm{position:relative;flex:none;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:#E2E8F0;color:#475569;font:700 11px/1 var(--f-body);display:inline-grid;place-items:center;cursor:pointer}
+.qm::before{content:"";position:absolute;inset:-13px}
+.qm-tip{position:fixed;z-index:500;padding:10px;border-radius:12px;background:#1E293B;color:#fff;font:500 12px/1.45 var(--f-body);box-shadow:0 10px 24px rgba(15,23,42,.35)}
+.tc{display:flex;align-items:center;gap:10px;margin:2px 0 10px;font-size:12px;line-height:1.35;color:var(--muted)}
+.tc input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);cursor:pointer;display:grid;place-items:center}
+.tc input:checked{background:var(--gold,#D6A33A);border-color:var(--gold,#D6A33A);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");background-size:14px;background-repeat:no-repeat;background-position:center}
+.tc a{font-weight:600;color:var(--ink);text-decoration:underline}
+#go:disabled{opacity:.5;cursor:not-allowed}
+
 /* MM-2g: dialog "Dijemput di mana?" sebagai lembar bawah sesuai rancangan */
 :root[data-ui="baru"]{--ui-chip:#EAF1FB;--ui-chipb:#D5E3F7;--ui-dis:#525B75}
 :root[data-ui="baru"][data-theme="dark"]{--ui-chip:#1B2A47;--ui-chipb:#2A3B5E;--ui-dis:#3A4663}
@@ -142,6 +153,18 @@
 :root[data-ui="baru"][data-theme] .of2-act #of-yes{background:var(--ui-btn-bg);color:var(--ui-btn-fg)}
 :root[data-ui="baru"][data-theme] .overlay.cgpop .of-note{margin:10px 0 0;font-size:12px;text-align:center;color:var(--muted)}
 :root[data-ui="baru"][data-theme] .overlay.cgpop .sheet.min .of2-card,:root[data-ui="baru"][data-theme] .overlay.cgpop .sheet.min .of-note{display:none}
+
+/* MM-3 (lanjutan): isian lebih rapat, Tujuan di dialog jemput terbaca, syarat di atas modal */
+:root[data-ui="baru"][data-theme] #pk #pk-dest{color:var(--ink)}:root[data-ui="baru"][data-theme] #pk #pk-dest b{color:var(--ink)}
+:root[data-ui="baru"][data-theme] #ov{z-index:450}
+:root[data-ui="baru"][data-theme] #f-more .dpm-sum{padding:12px 14px;margin:0 0 10px}
+:root[data-ui="baru"][data-theme] #f-more .field{margin:0 0 8px}
+:root[data-ui="baru"][data-theme] #f-more .field input,:root[data-ui="baru"][data-theme] #f-more .field select{height:44px}
+:root[data-ui="baru"][data-theme] #f-more .gps{margin:6px 0 0}
+:root[data-ui="baru"][data-theme] #f-more .seg button{min-height:38px}
+:root[data-ui="baru"][data-theme] #f-more .dp-foot{padding:8px 20px calc(8px + env(safe-area-inset-bottom,0px))}
+:root[data-ui="baru"][data-theme] #f-more .help-inline{margin:6px 0 0}
+:root[data-ui="baru"][data-theme] #f-more .tc{margin:2px 0 8px}
 :root[data-ui="baru"][data-theme] #f-more,:root[data-ui="baru"][data-theme] .overlay.cgpop{--f-title:"Plus Jakarta Sans","Inter",system-ui,sans-serif;--f-body:"Plus Jakarta Sans","Inter",system-ui,sans-serif;font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 
 /* MM-2h: layar peta (tombol Pesan), geser dialog jemput, huruf judul */
@@ -858,12 +881,12 @@ button.rh-go{border:0;width:100%;cursor:pointer;text-align:left}
             <legend>Detail jemput</legend>
             <div class="field" style="display:none"><label for="nama">Nama</label><input id="nama" type="text" autocomplete="name"></div>
             <div class="field" style="display:none"><label for="wa">Nomor WhatsApp</label><input id="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></div>
-            <div class="field"><label for="det-from">Patokan Jemput</label><input id="det-from" type="text" placeholder="Contoh: Depan minimarket / pagar hitam"><span class="hint" id="hint-from">Tulis patokan jelas agar driver mudah menemukan.</span>
+            <div class="field"><div class="lbl-r"><label for="det-from">Patokan Jemput</label><button type="button" class="qm" data-tip="Tulis patokan jelas (misal: depan minimarket / pagar hitam) agar driver mudah menemukan." aria-label="Bantuan: Patokan Jemput" aria-expanded="false">?</button></div><input id="det-from" type="text" placeholder="Contoh: Depan minimarket / pagar hitam">
               <div class="pt" id="pt-wrap" hidden><span class="pt-l">Atau pilih titik jemput terdekat <span class="hint">(opsional)</span></span><div class="pt-list" id="pt-list" role="group" aria-label="Titik jemput terdaftar"></div><p class="gps-s" id="pt-s" role="status"></p></div>
               <div class="gps"><label class="gps-c" for="gps-chk"><input type="checkbox" id="gps-chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Aktifkan ini jika titik jemput sama dengan lokasi saya sekarang</span></label>
               <div class="gps-r"><p class="gps-s" id="gps-s" role="status"></p><button type="button" class="gps-x" id="gps-x" hidden>Perbarui</button></div>
               <p class="hint">Lokasi hanya dikirim ke pengemudi untuk pesanan ini. Alamat yang Anda ketik tetap dipakai sebagai cadangan.</p></div></div>
-            <div class="field"><label for="det-to">Patokan Tujuan (Opsional)</label><input id="det-to" type="text" placeholder="Nama jalan, gedung, atau patokan"></div>
+            <div class="field"><div class="lbl-r"><label for="det-to">Patokan Tujuan (Opsional)</label><button type="button" class="qm" data-tip="Tulis seperti yang tampil di Google Maps agar titiknya tidak terlalu jauh." aria-label="Bantuan: Patokan Tujuan" aria-expanded="false">?</button></div><input id="det-to" type="text" placeholder="Nama jalan, gedung, atau patokan"></div>
             <div class="field"><label for="when">Waktu Jemput</label><select id="when"><option value="now">Secepatnya</option><option value="later">Jadwalkan</option></select></div>
             <div class="field" id="when-wrap" hidden><label for="when-at">Tanggal dan jam</label><input id="when-at" type="datetime-local"><span class="hint">Admin akan mengonfirmasi jadwal ini.</span></div>
           </fieldset>
@@ -872,7 +895,8 @@ button.rh-go{border:0;width:100%;cursor:pointer;text-align:left}
             <div class="seg" id="pp" role="group" aria-label="Cara bayar"><button type="button" data-pp="cash" aria-pressed="true">Tunai</button><button type="button" data-pp="noncash" aria-pressed="false">Non-tunai</button></div>
             <span class="hint pp-hint" id="pp-hint">Bayar tunai ke pengemudi saat perjalanan selesai.</span>
           </fieldset>
-          <div class="dp-foot"><button type="submit" class="btn" id="go">Simpan &amp; Pesan Sekarang</button>
+          <div class="dp-foot"><label class="tc" for="tc-chk"><input type="checkbox" id="tc-chk"><span>Saya menyetujui <a href="#" id="tc-link">Syarat &amp; Ketentuan</a></span></label>
+          <button type="submit" class="btn" id="go" disabled>Simpan &amp; Pesan Sekarang</button>
           <p class="err" id="err" role="alert"></p>
           <p class="help-inline">Bingung mengisi? <a href="#" id="wa-order" target="_blank" rel="noopener" style="color:var(--gold-ink);font-weight:700">Chat admin lewat WhatsApp</a></p></div>
               </div>
@@ -1158,7 +1182,7 @@ button.rh-go{border:0;width:100%;cursor:pointer;text-align:left}
       <label class="agree" for="agree"><input type="checkbox" id="agree"><span>Saya sudah membaca dan menyetujui ketentuan layanan.</span></label>
       <div class="row"><button type="button" class="btn" id="ok" disabled>Setuju, lanjut</button><button type="button" class="btn ghost" id="close">Kembali</button></div>
     </div>
-    <button type="button" class="btn ghost" id="close2" hidden>Tutup</button>
+    <button type="button" class="btn ghost" id="close2" hidden>Saya Mengerti</button>
   </div>
 </div>
 
@@ -1480,7 +1504,9 @@ button.rh-go{border:0;width:100%;cursor:pointer;text-align:left}
   }
   function closeT(){ ov.hidden=true; document.body.style.overflow=''; if(lastFocus&&lastFocus.focus) lastFocus.focus() }
   $('c-terms').addEventListener('click',function(){openT(true)});
-  $('f').addEventListener('submit',function(e){ e.preventDefault(); var m=validate(); err.textContent=m; if(m) return; openT(false) });
+  $('f').addEventListener('submit',function(e){ e.preventDefault(); var m=validate(); err.textContent=m; if(m) return; if(!$('tc-chk').checked){ err.textContent='Centang persetujuan Syarat & Ketentuan dulu.'; return } agree.checked=true; ok.disabled=false; ok.click() });
+  $('tc-chk').addEventListener('change',function(){ $('go').disabled=!this.checked; if(this.checked) err.textContent='' });
+  $('tc-link').addEventListener('click',function(e){ e.preventDefault(); openT(true) });
   agree.addEventListener('change',function(){ ok.disabled=!agree.checked });
   $('close').addEventListener('click',closeT); $('close2').addEventListener('click',closeT);
   ov.addEventListener('click',function(e){ if(e.target===ov) closeT() });
@@ -1928,6 +1954,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
   }
   function pkDest(){
     var n=dstSel?dstSel.name+' · '+nm(String(dstSel.area_id)):(to.value===OTHER?($('to-t').dataset.custom||'Lokasi lain'):nm(to.value));
+    if(!n||n==='-') n=($('to-t').value||dstT.value||'').trim()||'Pilih tujuan';
     $('pk-dest').innerHTML='<span>Tujuan</span><b>'+esc(n)+'</b>';
   }
   function pkOpen(){
@@ -2746,6 +2773,21 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
     }
     box.addEventListener('pointerup',end); box.addEventListener('pointercancel',end);
   })();
+  /* tanda tanya bantuan: kotak info kecil, ketuk lagi atau di luar untuk menutup */
+  (function(){
+    var tip=null, cur=null;
+    function hide(){ if(tip&&tip.parentNode) tip.parentNode.removeChild(tip); tip=null; if(cur){ cur.setAttribute('aria-expanded','false'); cur=null } }
+    function show(b){
+      hide(); cur=b; b.setAttribute('aria-expanded','true');
+      tip=document.createElement('div'); tip.className='qm-tip'; tip.setAttribute('role','tooltip'); tip.textContent=b.getAttribute('data-tip'); document.body.appendChild(tip);
+      var r=b.getBoundingClientRect(), w=Math.min(260,window.innerWidth-24); tip.style.width=w+'px';
+      tip.style.left=Math.max(12,Math.min(window.innerWidth-w-12,r.right-w+8))+'px'; tip.style.top=(r.bottom+8)+'px';
+      var h=tip.offsetHeight; if(r.bottom+8+h>window.innerHeight-12) tip.style.top=Math.max(12,r.top-8-h)+'px';
+    }
+    document.addEventListener('click',function(e){ var b=e.target.closest('.qm'); if(b){ e.preventDefault(); if(cur===b) hide(); else show(b); return } if(tip&&!e.target.closest('.qm-tip')) hide() });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') hide() });
+    window.addEventListener('resize',hide); document.addEventListener('scroll',hide,true);
+  })();
   sb.auth.getSession().then(function(r){ if(r.data&&r.data.session) loadUser(); else if(G) enterGuest(); else showAuth() },function(){ if(G) enterGuest(); else showAuth() });
 
 /* profil: nomor disamarkan + garis emas berputar */
@@ -2834,7 +2876,7 @@ $('pf-wa').addEventListener('click',pfReveal);$('pf-wa').addEventListener('keydo
     $('dp-sum').innerHTML=h;
   }
   var moreFocus=null, dpFx=null;
-  function openMore(){ if(guestOn&&!user){ pendingNext=openMore; showAuthOverlay(true); return } var m=$('f-more'); if(!m.hidden) return; fillSum(); whenRule(); moreFocus=document.activeElement; m.hidden=false; document.body.style.overflow='hidden'; if(dpFx) dpFx.stop(); var cd=$('dp-card'); dpFx=uiNew()?null:CgF(cd,{period:6500,fire:true}); setTimeout(function(){ if(dpFx) dpFx.burst(18,cd.clientWidth/2,0,170) },250); setTimeout(function(){ var f=$('det-from'); if(f) f.focus() },80) }
+  function openMore(){ if(guestOn&&!user){ pendingNext=openMore; showAuthOverlay(true); return } var m=$('f-more'); if(!m.hidden) return; fillSum(); whenRule(); $('tc-chk').checked=false; $('go').disabled=true; moreFocus=document.activeElement; m.hidden=false; document.body.style.overflow='hidden'; if(dpFx) dpFx.stop(); var cd=$('dp-card'); dpFx=uiNew()?null:CgF(cd,{period:6500,fire:true}); setTimeout(function(){ if(dpFx) dpFx.burst(18,cd.clientWidth/2,0,170) },250); setTimeout(function(){ var f=$('det-from'); if(f) f.focus() },80) }
   function closeMore(){ var m=$('f-more'); if(!m.hidden){ if(dpFx){ dpFx.stop(); dpFx=null } m.hidden=true; document.body.style.overflow=''; if(moreFocus&&moreFocus.focus) try{ moreFocus.focus() }catch(e){} } $('rh-hint').textContent='' }
   $('dp-x').addEventListener('click',closeMore);
   $('f-more').addEventListener('click',function(e){ if(e.target===this) closeMore() });
