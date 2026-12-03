@@ -165,6 +165,15 @@
 :root[data-ui="baru"][data-theme] #f-more .dp-foot{padding:8px 20px calc(8px + env(safe-area-inset-bottom,0px))}
 :root[data-ui="baru"][data-theme] #f-more .help-inline{margin:6px 0 0}
 :root[data-ui="baru"][data-theme] #f-more .tc{margin:2px 0 8px}
+
+/* Micro-interaksi: tombol menyusut saat ditekan dan riak muncul dari titik sentuh */
+:root[data-ui="baru"][data-theme] :is(.btn,.rh-go,.pk-link,.lp-pick,.lp-chips button,.seg button,.of2-act .btn,#pk-gps,.dpm-x,.svc-card,.lp-loc,.themebtn,.back){position:relative;overflow:hidden;transition:transform .14s cubic-bezier(.2,.8,.2,1),filter .14s,box-shadow .14s;-webkit-tap-highlight-color:transparent}
+:root[data-ui="baru"][data-theme] :is(.btn,.rh-go,.pk-link,.lp-pick,.lp-chips button,.seg button,.of2-act .btn,#pk-gps,.dpm-x,.svc-card,.lp-loc,.themebtn,.back):not(:disabled):active{transform:scale(.965);filter:brightness(.94)}
+:root[data-ui="baru"][data-theme] .nav button:active{transform:scale(.92)}
+:root[data-ui="baru"][data-theme] .nav button{transition:transform .14s cubic-bezier(.2,.8,.2,1)}
+.rip{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.24;transform:scale(0);animation:rip .52s ease-out forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.rip{display:none}:root[data-ui="baru"][data-theme] :is(.btn,.rh-go,.pk-link,.svc-card):active{transform:none}}
 :root[data-ui="baru"][data-theme] #f-more,:root[data-ui="baru"][data-theme] .overlay.cgpop{--f-title:"Plus Jakarta Sans","Inter",system-ui,sans-serif;--f-body:"Plus Jakarta Sans","Inter",system-ui,sans-serif;font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 
 /* MM-2h: layar peta (tombol Pesan), geser dialog jemput, huruf judul */
@@ -763,7 +772,7 @@ body.has-chfab::after{content:"";display:block;height:72px}
 .zn-soon{padding:40px 16px;text-align:center;border:1.5px dashed rgba(184,151,90,.7);border-radius:20px}.zn-soon[hidden]{display:none}.zn-soon b{display:block;font:500 28px var(--f-display);margin-bottom:8px}.zn-soon span{font-size:14px;color:var(--muted)}
 .route-hero.in-zone .rh-title{display:none}.route-hero.in-zone{margin-top:0}
 .cbl li.mb small{max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mp{position:fixed;inset:0;z-index:70;background:#dfe6ee}.mp[hidden]{display:none}
+.mp{position:fixed;inset:0;z-index:480;background:#dfe6ee}.mp[hidden]{display:none}
 #mp .mp-map{position:absolute;inset:0;width:100%;height:100%}
 #mp .mapboxgl-ctrl-bottom-left,#mp .mapboxgl-ctrl-bottom-right{bottom:var(--mpbarh,150px)}
 .mp-top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;gap:8px;align-items:flex-start;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 8px}
@@ -1425,7 +1434,24 @@ button.rh-go{border:0;width:100%;cursor:pointer;text-align:left}
   function calc(){
     var a=from.value,b=to.value; cur=null;
     if(!a||!b){resetPrice();return}
-    if(a===OTHER||b===OTHER){cur={contact:true,a:a,b:b};showContact();return}
+    if(a===OTHER||b===OTHER){
+      var seq0=++calcSeq, can=!!(rtEnds()&&MB.token);
+      cur={contact:true,a:a,b:b};
+      if(!can){ showContact(); return }
+      price.className='price empty'; price.innerHTML='<div class="lbl">Tarif</div><div class="amt">Menghitung...</div>';
+      routeKmFor(function(km){
+        if(seq0!==calcSeq) return;
+        if(km==null){ showContact(); return }
+        fareRpc(a===OTHER?null:+a,b===OTHER?null:+b,km).then(function(r){
+          if(seq0!==calcSeq) return;
+          var row=r.data&&r.data[0];
+          if(r.error||!row||row.price==null){ showContact(); return }
+          cur={contact:false,amt:row.price,a:a,b:b,auto:true}; price.className='price ok';
+          price.innerHTML='<div class="lbl">Tarif</div><div class="amt">'+rp(row.price)+'</div><p class="note">Dihitung dari jarak rute sekitar '+String(km.toFixed(1)).replace('.',',')+' km. Harga pasti, tidak berubah di jalan.</p>'; pkSync();
+        },function(){ if(seq0===calcSeq) showContact() });
+      });
+      return;
+    }
     var seq=++calcSeq; price.className='price empty'; price.innerHTML='<div class="lbl">Tarif</div><div class="amt">Menghitung...</div>';
     routeKmFor(function(km){ if(seq!==calcSeq) return;
     fareRpc(+a,+b,km).then(function(r){
@@ -2811,6 +2837,17 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
     document.addEventListener('click',function(e){ var b=e.target.closest('.qm'); if(b){ e.preventDefault(); if(cur===b) hide(); else show(b); return } if(tip&&!e.target.closest('.qm-tip')) hide() });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') hide() });
     window.addEventListener('resize',hide); document.addEventListener('scroll',hide,true);
+  })();
+  /* micro-interaksi: riak dari titik sentuh pada tombol utama (tampilan baru) */
+  (function(){
+    var SEL='.btn,.rh-go,.pk-link,.lp-pick,.lp-chips button,.seg button,.of2-act .btn,#pk-gps,.dpm-x,.svc-card,.lp-loc,.themebtn,.back';
+    document.addEventListener('pointerdown',function(e){
+      if(!uiNew()) return;
+      var b=e.target.closest(SEL); if(!b||b.disabled) return;
+      var r=b.getBoundingClientRect(), d=Math.max(r.width,r.height)*2, s=document.createElement('span');
+      s.className='rip'; s.style.width=s.style.height=d+'px'; s.style.left=(e.clientX-r.left-d/2)+'px'; s.style.top=(e.clientY-r.top-d/2)+'px';
+      b.appendChild(s); setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s) },540);
+    },{passive:true});
   })();
   sb.auth.getSession().then(function(r){ if(r.data&&r.data.session) loadUser(); else if(G) enterGuest(); else showAuth() },function(){ if(G) enterGuest(); else showAuth() });
 
