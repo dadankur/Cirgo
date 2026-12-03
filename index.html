@@ -167,10 +167,38 @@
 :root[data-ui="baru"][data-theme] #f-more .tc{margin:2px 0 8px}
 
 /* Micro-interaksi: tombol menyusut saat ditekan dan riak muncul dari titik sentuh */
-:root[data-ui="baru"][data-theme] :is(.btn,.rh-go,.pk-link,.lp-pick,.lp-chips button,.seg button,.of2-act .btn,#pk-gps,.dpm-x,.svc-card,.lp-loc,.themebtn,.back){position:relative;overflow:hidden;transition:transform .14s cubic-bezier(.2,.8,.2,1),filter .14s,box-shadow .14s;-webkit-tap-highlight-color:transparent}
-:root[data-ui="baru"][data-theme] :is(.btn,.rh-go,.pk-link,.lp-pick,.lp-chips button,.seg button,.of2-act .btn,#pk-gps,.dpm-x,.svc-card,.lp-loc,.themebtn,.back):not(:disabled):active{transform:scale(.965);filter:brightness(.94)}
+:root[data-ui="baru"][data-theme] :is(.btn,.rh-go,.pk-link,.lp-pick,.lp-chips button,.seg button,.of2-act .btn,#pk-gps,.dpm-x,.svc-card,.lp-loc,.themebtn,.back,.oi,.pf-row,.pf-av){position:relative;overflow:hidden;transition:transform .14s cubic-bezier(.2,.8,.2,1),filter .14s,box-shadow .14s;-webkit-tap-highlight-color:transparent}
+:root[data-ui="baru"][data-theme] :is(.btn,.rh-go,.pk-link,.lp-pick,.lp-chips button,.seg button,.of2-act .btn,#pk-gps,.dpm-x,.svc-card,.lp-loc,.themebtn,.back,.oi,.pf-row,.pf-av):not(:disabled):active{transform:scale(.965);filter:brightness(.94)}
 :root[data-ui="baru"][data-theme] .nav button:active{transform:scale(.92)}
 :root[data-ui="baru"][data-theme] .nav button{transition:transform .14s cubic-bezier(.2,.8,.2,1)}
+
+/* MM-4a Akun: Pesanan dan Profil */
+.pf-head{display:none}
+:root[data-ui="baru"][data-theme] .pf-head{display:flex;align-items:center;gap:14px;margin:4px 0 16px}
+:root[data-ui="baru"][data-theme] #p-profil.g .pf-head{display:none}
+:root[data-ui="baru"][data-theme] .pf-av{flex:none;width:64px;height:64px;border:0;border-radius:50%;background:var(--ui-btn-bg);color:var(--ui-btn-fg);font:700 26px var(--f-title);display:grid;place-items:center;cursor:pointer}
+:root[data-ui="baru"][data-theme] .pf-av span{color:var(--ui-arrow)}
+:root[data-ui="baru"][data-theme] .pf-head b{display:block;font:700 22px/1.2 var(--f-title);letter-spacing:-.3px}
+:root[data-ui="baru"][data-theme] .pf-head div span{font-size:14px;color:var(--muted)}
+:root[data-ui="baru"][data-theme] #p-profil h1,:root[data-ui="baru"][data-theme] #p-orders h1{font:700 28px/34px var(--f-title);letter-spacing:-.4px}
+:root[data-ui="baru"][data-theme] .pfcard{border:0;border-radius:20px;background:var(--surface);box-shadow:0 1px 2px rgba(15,27,51,.06);overflow:hidden}
+:root[data-ui="baru"][data-theme] .pfcard .kv{padding:14px 16px;border-bottom:1px solid var(--line)}:root[data-ui="baru"][data-theme] .pfcard .kv:last-child{border-bottom:0}
+:root[data-ui="baru"][data-theme] .row2.standalone,:root[data-ui="baru"][data-theme] .pwcard{border:0;border-radius:20px;background:var(--surface);box-shadow:0 1px 2px rgba(15,27,51,.06)}
+:root[data-ui="baru"][data-theme] .pf-grp{display:block;margin:12px 0;border-radius:20px;background:var(--surface);box-shadow:0 1px 2px rgba(15,27,51,.06);overflow:hidden}
+.pf-grp{display:none}
+:root[data-ui="baru"][data-theme] .pf-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:0 16px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:500 16px var(--f-body);text-align:left;cursor:pointer}
+:root[data-ui="baru"][data-theme] .pf-row:last-child{border-bottom:0}:root[data-ui="baru"][data-theme] .pf-row em{font-style:normal;font-size:14px;color:var(--muted)}
+:root[data-ui="baru"][data-theme] #logout{height:52px;border-radius:16px;border:1px solid var(--line);background:transparent;color:#B3261E;font-weight:600}
+:root[data-ui="baru"][data-theme] .oi{border:0;border-radius:20px;background:var(--surface);box-shadow:0 1px 2px rgba(15,27,51,.06);padding:14px 16px;gap:6px;margin-bottom:10px}
+:root[data-ui="baru"][data-theme] .oi.act{border:0;background:var(--ui-btn-bg);color:var(--ui-btn-fg);box-shadow:0 1px 2px rgba(15,27,51,.06),0 8px 22px rgba(15,27,51,.14)}
+:root[data-ui="baru"][data-theme] .oi.act .oi-route i,:root[data-ui="baru"][data-theme] .oi.act .oi-meta,:root[data-ui="baru"][data-theme] .oi.act .oi-top b{color:inherit;opacity:.85}
+:root[data-ui="baru"][data-theme] .oi-top b{font:600 12px ui-monospace,Menlo,monospace;color:var(--muted)}
+:root[data-ui="baru"][data-theme] .oi-route{font:700 17px/1.3 var(--f-title);letter-spacing:-.2px}
+:root[data-ui="baru"][data-theme] .oi .chip{border:0;border-radius:999px;padding:3px 10px;font:600 12px var(--f-body);background:var(--ui-seg);color:var(--ink)}
+:root[data-ui="baru"][data-theme] .oi .chip.ok{background:#E4F3EB;color:#1D7449}:root[data-ui="baru"][data-theme][data-theme="dark"] .oi .chip.ok{background:#173326;color:#6BD39A}
+:root[data-ui="baru"][data-theme] .oi .chip.bad{background:var(--ui-seg);color:var(--muted)}
+:root[data-ui="baru"][data-theme] .oi.act .chip{background:rgba(255,255,255,.16);color:inherit}
+:root[data-ui="baru"][data-theme] .hs{font:600 12px var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .rip{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.24;transform:scale(0);animation:rip .52s ease-out forwards}
 @keyframes rip{to{transform:scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.rip{display:none}:root[data-ui="baru"][data-theme] :is(.btn,.rh-go,.pk-link,.svc-card):active{transform:none}}
@@ -1132,6 +1160,7 @@ button.rh-go{border:0;width:100%;cursor:pointer;text-align:left}
       <h1>Profil</h1>
       <p class="sub">Akun yang kamu pakai untuk memesan.</p>
       <div id="g-card"><p>Kamu belum masuk. Masuk atau daftar untuk memesan dan melihat riwayat.</p><button type="button" class="btn" id="g-login">Masuk atau daftar</button></div>
+      <div class="pf-head" id="pf-head"><button type="button" class="pf-av" id="pf-av" aria-label="Tampilkan nomor WhatsApp"><span id="pf-av-t"></span></button><div><b id="pf-h-n"></b><span id="pf-h-s"></span></div></div>
       <div class="pfcard" id="pfcard">
       <div class="list">
         <div class="kv"><span>Nama</span><span id="pf-nama"></span></div>
@@ -1140,6 +1169,7 @@ button.rh-go{border:0;width:100%;cursor:pointer;text-align:left}
       </div></div>
       <p class="hint" style="margin:6px 4px 0">Ketuk nomor WhatsApp untuk melihatnya sebentar.</p>
       <a class="row2 standalone" href="#" data-go="wa"><span class="ic wa"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span class="tx"><b>Bantuan lewat WhatsApp</b><span class="t">Tanya, pesan, atau batalkan lewat admin</span></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+      <div class="pf-grp"><button type="button" class="pf-row" id="pf-theme"><span>Tampilan</span><em id="pf-theme-v"></em></button><button type="button" class="pf-row" id="pf-terms"><span>Syarat dan Ketentuan</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
       <details class="pwcard" id="pw-box"><summary>Ganti kata sandi</summary>
         <div class="field"><label for="pw-new">Kata sandi baru</label><input id="pw-new" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter"></div>
         <div class="field"><label for="pw-new2">Ulangi kata sandi baru</label><input id="pw-new2" type="password" autocomplete="new-password"></div>
@@ -1327,6 +1357,7 @@ button.rh-go{border:0;width:100%;cursor:pointer;text-align:left}
     var wasGuest=guestOn; user=u; guestOn=false; setGuestUI(false); var pn=pendingNext; hideAuthOverlay(); pendingNext=pn; $('v-app').hidden=false;
     $('greet').textContent=greet(); $('uname').textContent=u.nama;
     $('pf-nama').textContent=u.nama; $('pf-id').textContent=u.sid||u.wa.slice(-5); pfSetWa(showWa(u.wa));
+    $('pf-av-t').textContent=(String(u.nama||'?').trim().charAt(0)||'?').toUpperCase(); $('pf-h-n').textContent=u.nama; $('pf-h-s').textContent='ID Cirgo '+(u.sid||u.wa.slice(-5));
     $('nama').value=u.nama; $('wa').value=showWa(u.wa);
     loadAreas(); if(wasGuest){ var nx=pendingNext; pendingNext=null; if(nx) setTimeout(nx,0) } else { resetOrder(); go('home') } if(!MB.token){ MB.loaded=false; mbLoad(function(){}) } restoreActive(); loadService();
   }
@@ -2840,7 +2871,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
   })();
   /* micro-interaksi: riak dari titik sentuh pada tombol utama (tampilan baru) */
   (function(){
-    var SEL='.btn,.rh-go,.pk-link,.lp-pick,.lp-chips button,.seg button,.of2-act .btn,#pk-gps,.dpm-x,.svc-card,.lp-loc,.themebtn,.back';
+    var SEL='.btn,.rh-go,.pk-link,.lp-pick,.lp-chips button,.seg button,.of2-act .btn,#pk-gps,.dpm-x,.svc-card,.lp-loc,.themebtn,.back,.oi,.pf-row,.pf-av';
     document.addEventListener('pointerdown',function(e){
       if(!uiNew()) return;
       var b=e.target.closest(SEL); if(!b||b.disabled) return;
@@ -2848,6 +2879,16 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mp').hi
       s.className='rip'; s.style.width=s.style.height=d+'px'; s.style.left=(e.clientX-r.left-d/2)+'px'; s.style.top=(e.clientY-r.top-d/2)+'px';
       b.appendChild(s); setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s) },540);
     },{passive:true});
+  })();
+  /* MM-4a: Profil. Inisial menampilkan nomor WhatsApp sebentar; Tampilan memutar tema; Syarat dan Ketentuan membuka ketentuan. */
+  (function(){
+    var NAMA={light:'Putih',ivory:'Gading',dark:'Gelap'};
+    function lab(){ $('pf-theme-v').textContent=NAMA[curTheme()]||'Putih' }
+    lab();
+    try{ new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']}) }catch(e){}
+    $('pf-theme').addEventListener('click',function(){ var n=THEMES[(THEMES.indexOf(curTheme())+1)%3]; themeRipple(this,n) });
+    $('pf-terms').addEventListener('click',function(){ openT(true) });
+    $('pf-av').addEventListener('click',function(){ $('pf-wa').click() });
   })();
   sb.auth.getSession().then(function(r){ if(r.data&&r.data.session) loadUser(); else if(G) enterGuest(); else showAuth() },function(){ if(G) enterGuest(); else showAuth() });
 
